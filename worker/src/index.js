@@ -139,7 +139,7 @@ async function handleChat(request, env, origin) {
     const payload = await readJsonBody(request);
     const contents = validateContents(payload);
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 30000);
+    const timeout = setTimeout(() => controller.abort(), 55000);
 
     try {
         const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
@@ -150,10 +150,10 @@ async function handleChat(request, env, origin) {
             },
             body: JSON.stringify({
                 systemInstruction: {
-                    parts: [{ text: 'Eres un asistente útil para estudiar y organizarse. Responde siempre en español, con claridad y adaptándote a la pregunta del usuario.' }]
+                    parts: [{ text: 'Eres un asistente útil para estudiar y organizarse. Responde siempre en español, con claridad y de forma concisa, adaptándote a la pregunta del usuario.' }]
                 },
                 contents,
-                generationConfig: { temperature: 0.7, maxOutputTokens: 2048 }
+                generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
             }),
             signal: controller.signal
         });

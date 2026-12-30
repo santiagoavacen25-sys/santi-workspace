@@ -1692,7 +1692,7 @@
             input.value = '';
             const pendingMessage = appendChatMsg('Gemini está pensando…', 'bot pending');
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 45000);
+            const timeout = setTimeout(() => controller.abort(), 65000);
             const contents = [
                 ...aiConversation.slice(-18),
                 { role: 'user', parts: [{ text }] }
