@@ -1424,8 +1424,8 @@
                                 <button class="notes-tool-btn" type="button" onmousedown="keepNotesSelection(event)" onclick="runNoteCommand('strikeThrough')" title="Tachado" aria-label="Tachado"><i class="fa-solid fa-strikethrough"></i></button>
                             </div>
                             <div class="notes-format-group">
-                                <label class="notes-format-label" title="Color de letra"><i class="fa-solid fa-font"></i><input id="notesTextColor" class="notes-color-control" type="color" value="#1f2937" aria-label="Color de letra" oninput="applyNoteColor('foreColor', this.value)"></label>
-                                <label class="notes-format-label" title="Resaltar texto"><i class="fa-solid fa-highlighter"></i><input id="notesHighlightColor" class="notes-color-control" type="color" value="#fff176" aria-label="Color de resaltado" oninput="applyNoteColor('hiliteColor', this.value)"></label>
+                                <label class="notes-format-label" title="Color de letra"><i class="fa-solid fa-font"></i><input id="notesTextColor" class="notes-color-control" type="color" value="#1f2937" aria-label="Color de letra" onmousedown="rememberNoteSelection()" onchange="applyNoteColor('foreColor', this.value)"></label>
+                                <label class="notes-format-label" title="Resaltar texto"><i class="fa-solid fa-highlighter"></i><input id="notesHighlightColor" class="notes-color-control" type="color" value="#fff176" aria-label="Color de resaltado" onmousedown="rememberNoteSelection()" onchange="applyNoteColor('hiliteColor', this.value)"></label>
                             </div>
                             <div class="notes-format-group">
                                 <button class="notes-tool-btn" type="button" onmousedown="keepNotesSelection(event)" onclick="runNoteCommand('insertUnorderedList')" title="Lista con viñetas" aria-label="Lista con viñetas"><i class="fa-solid fa-list-ul"></i></button>
