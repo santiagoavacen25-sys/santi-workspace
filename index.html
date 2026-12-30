@@ -1112,8 +1112,8 @@
         <aside class="sidebar collapsed" id="sidebar">
             <div>
                 <div class="brand">
-                    <div class="brand-logo" onclick="toggleSidebar()" title="Abrir / Cerrar menú" style="cursor: pointer;">S</div>
-                    <span class="brand-text">Santi Workspace</span>
+                    <div class="brand-logo" onclick="toggleSidebar()" title="Abrir / Cerrar menú" style="cursor: pointer;">F</div>
+                    <span class="brand-text">Fokuz</span>
                     <button class="collapse-toggle" onclick="toggleSidebar()" title="Colapsar menú">
                         <i class="fa-solid fa-angles-left" id="collapseIcon"></i>
                     </button>
@@ -1452,9 +1452,9 @@
             const hrs = now.getHours();
             const greeting = document.getElementById('welcomeGreeting');
             if (greeting) {
-                if (hrs < 12) greeting.textContent = "¡Buenos días, Santi! ☀️";
-                else if (hrs < 19) greeting.textContent = "¡Buenas tardes, Santi! ⛅";
-                else greeting.textContent = "¡Buenas noches, Santi! 🌙";
+                if (hrs < 12) greeting.textContent = "¡Buenos días ! ☀️";
+                else if (hrs < 19) greeting.textContent = "¡Buenas tardes! ⛅";
+                else greeting.textContent = "¡Buenas noches! 🌙";
             }
         }
         setInterval(updateClock, 1000);
@@ -1667,7 +1667,7 @@
         /* ==========================================================================
            7. GEMINI AI ASSISTANT
            ========================================================================== */
-        const GEMINI_WORKER_URL = 'https://santi-gemini-api.fokuz.workers.dev';
+        const GEMINI_WORKER_URL = 'https://santi-gemini-api.fokuz.workers.dev/api/chat';
         const aiConversation = [];
         let isAiRequestPending = false;
 
