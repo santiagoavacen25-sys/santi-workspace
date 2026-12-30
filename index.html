@@ -5,7 +5,14 @@
     <meta name="google-site-verification" content="bfR2YDTinsRUiqWkR6BGq-OYtmjJmArtnScVkBveDFo" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Fokuz - Plataforma SaaS de Productividad e IA</title>
+    <meta name="theme-color" content="#8b5cf6">
+    <meta name="description" content="Santi Workspace: organiza tus tareas, notas y sesiones de enfoque en una sola app de productividad.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Santi Workspace">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon.svg">
+    <title>Santi Workspace — Productividad e IA</title>
     
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -252,6 +259,22 @@
         .nav-link.active i {
             color: var(--primary);
             filter: drop-shadow(0 0 8px var(--primary-glow));
+        }
+
+        .install-app-button {
+            margin-top: 14px;
+            background: rgba(139, 92, 246, 0.12);
+            border-color: rgba(139, 92, 246, 0.28);
+            color: var(--text-main);
+        }
+
+        .install-app-button i {
+            color: var(--primary-light);
+        }
+
+        .install-app-button:hover {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: var(--primary);
         }
 
         /* Color Theme Picker Widget */
@@ -1128,6 +1151,10 @@
                         </button>
                     </li>
                 </ul>
+                <button class="nav-link install-app-button" id="installAppButton" type="button" onclick="installApp()">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="brand-text">Instalar app</span>
+                </button>
             </div>
 
             <!-- Selector de Temas de Color -->
@@ -1743,6 +1770,47 @@
             localStorage.removeItem('santi_gemini_api_key');
         } catch (error) {
             console.error('No se pudo borrar la clave antigua de Gemini del navegador:', error);
+        }
+
+        let deferredInstallPrompt = null;
+        const installAppButton = document.getElementById('installAppButton');
+
+        window.addEventListener('beforeinstallprompt', event => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            installAppButton.hidden = true;
+        });
+
+        async function installApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                return;
+            }
+
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+            if (isStandalone) {
+                alert('Santi Workspace ya está instalada en este dispositivo.');
+                return;
+            }
+
+            const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent);
+            alert(isAppleMobile
+                ? 'Para instalarla: toca Compartir en Safari y elige “Añadir a pantalla de inicio”.'
+                : 'Para instalarla, abre el menú del navegador y elige “Instalar aplicación” o “Añadir a pantalla de inicio”.');
+        }
+
+        if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(error => {
+                    console.error('No se pudo activar el modo sin conexión:', error);
+                });
+            });
         }
     </script>
 </body>
