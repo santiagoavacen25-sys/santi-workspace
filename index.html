@@ -9,9 +9,9 @@
     <meta name="description" content="Santi Workspace: organiza tus tareas, notas y sesiones de enfoque en una sola app de productividad.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Santi Workspace">
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="./icons/icon.svg">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <title>Santi Workspace — Productividad e IA</title>
     
     <!-- Google Fonts: Plus Jakarta Sans -->
@@ -276,6 +276,83 @@
         .install-app-button:hover {
             background: rgba(139, 92, 246, 0.2);
             border-color: var(--primary);
+        }
+
+        .install-modal[hidden] { display: none; }
+
+        .install-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: grid;
+            place-items: center;
+            padding: 22px;
+            background: rgba(3, 7, 18, 0.78);
+            backdrop-filter: blur(12px);
+        }
+
+        .install-modal-card {
+            position: relative;
+            width: min(100%, 470px);
+            padding: 30px;
+            border: 1px solid var(--border-highlight);
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(24, 32, 52, 0.98), rgba(12, 17, 29, 0.98));
+            box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55), 0 0 40px var(--primary-glow);
+            color: var(--text-main);
+            animation: installModalIn 180ms ease-out;
+        }
+
+        @keyframes installModalIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .install-modal-close {
+            position: absolute;
+            top: 13px;
+            right: 13px;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .install-modal-icon {
+            display: grid;
+            place-items: center;
+            width: 54px;
+            height: 54px;
+            margin-bottom: 18px;
+            border-radius: 16px;
+            background: var(--gradient);
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+
+        .install-modal-card h2 { margin: 0 42px 9px 0; font-size: 22px; }
+        .install-modal-card p { margin: 0 0 18px; color: var(--text-muted); line-height: 1.65; }
+        .install-instructions { margin: 0 0 22px; padding-left: 23px; color: var(--text-main); line-height: 1.8; }
+        .install-instructions li + li { margin-top: 6px; }
+        .install-share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 3px 9px;
+            border: 1px solid var(--border-highlight);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .install-modal-action {
+            width: 100%;
+            justify-content: center;
         }
 
         /* Color Theme Picker Widget */
@@ -1548,6 +1625,27 @@
     </div>
 
     <!-- JS INTERACTIVO COMPLETO -->
+    <div id="installHelpModal" class="install-modal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-describedby="installModalDescription" hidden onclick="if (event.target === this) closeInstallHelp()">
+        <div class="install-modal-card">
+            <button class="install-modal-close" type="button" aria-label="Cerrar" onclick="closeInstallHelp()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="install-modal-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <h2 id="installModalTitle">Instala Fokuz en tu dispositivo</h2>
+            <p id="installModalDescription">Añade Fokuz a tu pantalla de inicio para abrirla como una aplicación.</p>
+            <ol id="installIosInstructions" class="install-instructions" hidden>
+                <li>Abre esta página en <strong>Safari</strong>.</li>
+                <li>Toca <span class="install-share-chip"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i> Compartir</span> en la barra del navegador.</li>
+                <li>Desliza el menú y pulsa <strong>Agregar a pantalla de inicio</strong>.</li>
+                <li>Confirma con <strong>Agregar</strong>.</li>
+            </ol>
+            <ol id="installOtherInstructions" class="install-instructions" hidden>
+                <li>Abre el menú del navegador (⋮ o Compartir).</li>
+                <li>Elige <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla de inicio</strong>.</li>
+                <li>Confirma la instalación.</li>
+            </ol>
+            <button class="btn-saas install-modal-action" type="button" onclick="closeInstallHelp()">Entendido</button>
+        </div>
+    </div>
+
     <script>
         /* ==========================================================================
            1. PARTICLES CANVAS ENGINE
@@ -2250,6 +2348,30 @@
 
         let deferredInstallPrompt = null;
         const installAppButton = document.getElementById('installAppButton');
+        const installHelpModal = document.getElementById('installHelpModal');
+        const installModalCloseButton = installHelpModal.querySelector('.install-modal-close');
+
+        function isIosDevice() {
+            return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        }
+
+        function isAppStandalone() {
+            return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        }
+
+        function openInstallHelp() {
+            const isIos = isIosDevice();
+            document.getElementById('installIosInstructions').hidden = !isIos;
+            document.getElementById('installOtherInstructions').hidden = isIos;
+            installHelpModal.hidden = false;
+            installModalCloseButton.focus();
+        }
+
+        function closeInstallHelp() {
+            installHelpModal.hidden = true;
+            installAppButton.focus();
+        }
 
         window.addEventListener('beforeinstallprompt', event => {
             event.preventDefault();
@@ -2262,32 +2384,60 @@
         });
 
         async function installApp() {
+            if (isIosDevice()) {
+                openInstallHelp();
+                return;
+            }
+
             if (deferredInstallPrompt) {
-                deferredInstallPrompt.prompt();
-                await deferredInstallPrompt.userChoice;
+                const installPrompt = deferredInstallPrompt;
                 deferredInstallPrompt = null;
+                try {
+                    await installPrompt.prompt();
+                    await installPrompt.userChoice;
+                } catch (error) {
+                    console.warn('No se pudo abrir el instalador nativo:', error);
+                    openInstallHelp();
+                }
                 return;
             }
 
-            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-            if (isStandalone) {
-                alert('Santi Workspace ya está instalada en este dispositivo.');
+            if (isAppStandalone()) {
+                installAppButton.hidden = true;
                 return;
             }
 
-            const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent);
-            alert(isAppleMobile
-                ? 'Para instalarla: toca Compartir en Safari y elige “Añadir a pantalla de inicio”.'
-                : 'Para instalarla, abre el menú del navegador y elige “Instalar aplicación” o “Añadir a pantalla de inicio”.');
+            openInstallHelp();
         }
 
         if ('serviceWorker' in navigator && location.protocol !== 'file:') {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(error => {
-                    console.error('No se pudo activar el modo sin conexión:', error);
-                });
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .then(registration => registration.update())
+                    .catch(error => console.error('No se pudo registrar la app para uso sin conexión:', error));
             });
         }
+
+        if (isAppStandalone()) installAppButton.hidden = true;
+
+        installHelpModal.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                closeInstallHelp();
+                return;
+            }
+            if (event.key === 'Tab') {
+                const focusable = [...installHelpModal.querySelectorAll('button:not([disabled])')];
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
     </script>
 </body>
 </html>
