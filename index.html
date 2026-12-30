@@ -1875,8 +1875,9 @@
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
             link.download = `${safeTitle}.doc`;
+            const objectUrl = link.href;
             link.click();
-            URL.revokeObjectURL(link.href);
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
             updateNotesSaveState('Documento para Word descargado', 'saved');
         }
 
