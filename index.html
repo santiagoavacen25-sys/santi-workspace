@@ -1425,9 +1425,9 @@
             const hrs = now.getHours();
             const greeting = document.getElementById('welcomeGreeting');
             if (greeting) {
-                if (hrs < 12) greeting.textContent = "¡Buenos días, Santi! ☀️";
-                else if (hrs < 19) greeting.textContent = "¡Buenas tardes, Santi! ⛅";
-                else greeting.textContent = "¡Buenas noches, Santi! 🌙";
+                if (hrs < 12) greeting.textContent = "¡Buenos días ! ☀️";
+                else if (hrs < 19) greeting.textContent = "¡Buenas tardes! ⛅";
+                else greeting.textContent = "¡Buenas noches! 🌙";
             }
         }
         setInterval(updateClock, 1000);
