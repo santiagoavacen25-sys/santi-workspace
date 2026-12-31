@@ -8,11 +8,11 @@
     <meta name="theme-color" content="#8b5cf6">
     <meta name="description" content="Santi Workspace: organiza tus tareas, notas y sesiones de enfoque en una sola app de productividad.">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Santi Workspace">
+    <meta name="apple-mobile-web-app-title" content="Fokuz">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
-    <title>Santi Workspace — Productividad e IA</title>
+    <title>Fokuz — Productividad e IA</title>
     
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1320,6 +1320,351 @@
                 height: 320px;
             }
         }
+
+        /* Fokuz refresh: una interfaz más limpia, legible y cómoda en móvil. */
+        :root {
+            --bg-dark: #0b0d12;
+            --bg-sidebar: rgba(15, 18, 26, 0.96);
+            --card-bg: rgba(20, 24, 34, 0.88);
+            --card-bg-hover: rgba(26, 31, 43, 0.96);
+            --border: rgba(226, 232, 240, 0.09);
+            --border-highlight: rgba(226, 232, 240, 0.17);
+            --text-main: #f4f5f8;
+            --text-muted: #a0a7b5;
+            --text-dim: #70798a;
+            --radius-xl: 22px;
+            --radius-lg: 18px;
+            --radius-md: 13px;
+            --transition: all 220ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 78% 0%, rgba(107, 77, 190, 0.11), transparent 36%),
+                var(--bg-dark);
+        }
+
+        #bgCanvas { opacity: 0.22; }
+        .ambient-glow { opacity: 0.08; filter: blur(160px); }
+
+        .sidebar,
+        .sidebar.collapsed {
+            width: 252px;
+            flex: 0 0 auto;
+            padding: 26px 16px;
+            background: var(--bg-sidebar);
+            border-right-color: var(--border);
+            box-shadow: 12px 0 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .sidebar.collapsed { width: 82px; }
+        .brand { gap: 12px; margin: 0 6px 36px; }
+        .brand-logo {
+            min-width: 42px;
+            height: 42px;
+            overflow: hidden;
+            padding: 0;
+            background: #141720;
+            border: 1px solid var(--border-highlight);
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+            animation: none;
+        }
+        .brand-logo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+        .brand-text {
+            background: none;
+            color: var(--text-main);
+            -webkit-text-fill-color: currentColor;
+        }
+        .brand > .brand-text { font-size: 18px; letter-spacing: -0.6px; }
+        .nav-menu { gap: 6px; }
+        .nav-link,
+        .sidebar.collapsed .nav-link {
+            min-height: 46px;
+            padding: 11px 13px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .nav-link .brand-text,
+        .sidebar.collapsed .nav-link .brand-text {
+            opacity: 1;
+            color: inherit;
+            -webkit-text-fill-color: currentColor;
+        }
+        .nav-link:hover,
+        .sidebar.collapsed .nav-link:hover {
+            background: rgba(255, 255, 255, 0.055);
+            border-color: transparent;
+            transform: translateX(3px);
+        }
+        .nav-link.active {
+            color: #fff;
+            background: rgba(139, 92, 246, 0.14);
+            border-color: rgba(167, 139, 250, 0.16);
+            box-shadow: none;
+        }
+        .nav-link.active i { color: var(--primary-light); filter: none; }
+        .install-app-button { margin-top: 18px; }
+        .theme-widget { background: rgba(255, 255, 255, 0.025); }
+        .main-wrapper {
+            max-width: 1440px;
+            padding: clamp(28px, 4.5vw, 64px);
+        }
+        .view-header { margin-bottom: 30px; }
+        .view-header-main .badge-tag {
+            padding: 6px 11px;
+            border-radius: 9px;
+            background: rgba(139, 92, 246, 0.09);
+            border-color: rgba(139, 92, 246, 0.16);
+        }
+        .view-header-main h1 {
+            font-size: clamp(30px, 3.5vw, 40px);
+            letter-spacing: -1.3px;
+            background: none;
+            color: var(--text-main);
+            -webkit-text-fill-color: currentColor;
+        }
+        .view-header-main p { line-height: 1.65; }
+        .header-clock {
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.035);
+            font-variant-numeric: tabular-nums;
+        }
+        .card-glass {
+            border-radius: var(--radius-xl);
+            background: linear-gradient(145deg, rgba(23, 27, 38, 0.94), rgba(17, 20, 29, 0.94));
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
+            backdrop-filter: blur(14px);
+        }
+        .card-glass:hover {
+            border-color: var(--border-highlight);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+        }
+        .metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .metric-card { gap: 15px; padding: 21px; }
+        .metric-icon {
+            width: 46px;
+            height: 46px;
+            flex: 0 0 auto;
+            border-radius: 14px;
+            box-shadow: none;
+        }
+        .metric-info h4 { font-size: 11px; letter-spacing: 0.65px; }
+        .metric-info .val { font-size: 26px; }
+        .dashboard-grid { gap: 16px; }
+        .dashboard-grid h3 { font-size: 16px; letter-spacing: -0.2px; }
+        .btn-saas {
+            min-height: 42px;
+            padding: 10px 15px;
+            border-radius: 11px;
+            box-shadow: 0 5px 16px rgba(139, 92, 246, 0.18);
+        }
+        .btn-saas:hover { opacity: 1; filter: brightness(1.08); transform: translateY(-1px); }
+
+        /* Bloc de notas: más espacio útil y herramientas que se adaptan. */
+        .notes-toolbar { align-items: flex-start; }
+        .notes-stats { align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+        .notes-save-state { padding: 6px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); }
+        .notes-library-row { padding: 12px; border: 1px solid var(--border); border-radius: 13px; background: rgba(255, 255, 255, 0.025); }
+        .notes-title-input { padding: 13px 14px; border-radius: 12px; }
+        .notes-format-toolbar { background: rgba(255, 255, 255, 0.035); }
+        .notes-paper-wrap { background: rgba(7, 9, 14, 0.36); }
+        .notes-editor {
+            min-height: 520px;
+            max-width: 880px;
+            padding: clamp(28px, 5vw, 58px) clamp(22px, 7vw, 78px);
+            border-radius: 10px;
+            background: #fbfaf8;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+            line-height: 1.8;
+        }
+
+        /* Pomodoro: foco visual en el tiempo y controles táctiles claros. */
+        .pomodoro-container { min-height: 490px; padding: 42px 24px; }
+        .timer-circle-wrap { width: min(290px, 72vw); height: min(290px, 72vw); margin-bottom: 28px; }
+        .timer-bg-path { stroke: rgba(255, 255, 255, 0.075); }
+        .timer-progress-path { filter: drop-shadow(0 0 8px var(--primary-glow)); }
+        .timer-time { font-size: clamp(46px, 8vw, 58px); letter-spacing: -2px; }
+        .timer-label { letter-spacing: 1.3px; }
+        .pomodoro-controls { flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+        /* Tareas: mejor lectura, estados claros y controles grandes. */
+        .task-input-box { gap: 10px; }
+        .task-input {
+            min-height: 48px;
+            padding: 13px 15px;
+            background: rgba(7, 9, 14, 0.42);
+            border-radius: 12px;
+        }
+        .task-input::placeholder { color: #788194; }
+        .task-filters { gap: 7px; padding-bottom: 3px; border-bottom: 1px solid var(--border); }
+        .filter-btn { padding: 9px 13px; border-radius: 10px; }
+        .filter-btn.active { background: rgba(139, 92, 246, 0.14); color: #d9ccff; border-color: rgba(167, 139, 250, 0.18); }
+        .task-list { gap: 8px; }
+        .task-item { min-height: 56px; padding: 12px 14px; background: rgba(255, 255, 255, 0.027); border-radius: 12px; }
+        .task-item:hover { background: rgba(255, 255, 255, 0.045); transform: translateY(-1px); }
+        .task-left { flex: 1; }
+        .task-left span { line-height: 1.5; }
+        .task-checkbox { width: 22px; height: 22px; flex: 0 0 auto; border-radius: 7px; }
+        .btn-delete { width: 36px; height: 36px; border-radius: 9px; }
+        .btn-delete:hover { background: rgba(239, 68, 68, 0.1); }
+
+        .section-view.active { animation: viewFadeIn 360ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+        .task-item { animation: taskEnter 240ms ease both; }
+        .task-checkbox { padding: 0; background: transparent; }
+        .task-empty-state {
+            padding: 30px 18px;
+            border: 1px dashed var(--border-highlight);
+            border-radius: 14px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.6;
+        }
+        .task-empty-state i { display: block; margin-bottom: 10px; color: var(--primary-light); font-size: 22px; }
+        .task-empty-state strong { display: block; margin-bottom: 3px; color: var(--text-main); }
+        .metric-card { animation: cardEnter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+        .metric-card:nth-child(2) { animation-delay: 55ms; }
+        .metric-card:nth-child(3) { animation-delay: 110ms; }
+        @keyframes taskEnter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes cardEnter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        :focus-visible { outline: 2px solid var(--primary-light); outline-offset: 3px; }
+
+        @media (max-width: 900px) {
+            .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .metrics-grid .metric-card:last-child { grid-column: 1 / -1; }
+        }
+        @media (max-width: 768px) {
+            .sidebar, .sidebar.collapsed {
+                position: sticky;
+                top: 0;
+                width: 100%;
+                flex: 0 0 auto;
+                height: auto;
+                padding: 12px 14px 10px;
+                border-right: 0;
+                border-bottom: 1px solid var(--border);
+                background: rgba(12, 14, 20, 0.96);
+                backdrop-filter: blur(18px);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            }
+            .sidebar > div:first-child { position: relative; min-width: 0; }
+            .sidebar .brand, .sidebar.collapsed .brand { margin: 0 2px 10px; gap: 10px; }
+            .brand-logo { min-width: 36px; height: 36px; border-radius: 11px; }
+            .sidebar .brand > .brand-text { font-size: 16px; }
+            .nav-menu { gap: 5px; padding: 0 1px 2px; }
+            .nav-link, .sidebar.collapsed .nav-link {
+                min-height: 40px;
+                padding: 9px 11px;
+                gap: 7px;
+                border-radius: 10px;
+                font-size: 12px;
+            }
+            .nav-link i { min-width: 16px; font-size: 15px; }
+            .nav-link .brand-text, .sidebar.collapsed .nav-link .brand-text { display: inline; }
+            .install-app-button {
+                position: absolute;
+                top: 0;
+                right: 2px;
+                width: 36px;
+                min-height: 36px;
+                margin: 0;
+                padding: 0;
+                justify-content: center;
+            }
+            .install-app-button .brand-text { display: none !important; }
+            .theme-widget { margin-top: 8px; padding: 7px 10px; border-radius: 10px; }
+            .theme-widget-title { font-size: 10px; }
+            .color-dot { width: 20px; height: 20px; }
+            .main-wrapper { padding: 27px 22px 40px; }
+            .view-header { gap: 12px; }
+            .header-clock { font-size: 12px; }
+            .card-glass { padding: 22px; }
+            .notes-toolbar { flex-direction: column; }
+            .notes-actions { width: 100%; }
+            .notes-actions .btn-saas { flex: 1 1 auto; justify-content: center; }
+        }
+        @media (max-width: 520px) {
+            #bgCanvas { display: none; }
+            .ambient-glow { width: 260px; height: 260px; opacity: 0.06; }
+            .sidebar, .sidebar.collapsed { padding: 10px 10px 8px; }
+            .sidebar .brand, .sidebar.collapsed .brand { margin-bottom: 8px; }
+            .nav-menu { overflow: visible; scrollbar-width: none; }
+            .nav-menu::-webkit-scrollbar { display: none; }
+            .nav-item { flex: 1 1 0; min-width: 0; }
+            .nav-link, .sidebar.collapsed .nav-link {
+                width: 100%;
+                min-width: 0;
+                min-height: 44px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 3px;
+                padding: 5px 2px;
+                font-size: 10px;
+            }
+            .nav-link i { min-width: 0; font-size: 14px; }
+            .nav-link .brand-text, .sidebar.collapsed .nav-link .brand-text {
+                display: block;
+                width: auto;
+                font-size: 0;
+                line-height: 1.1;
+                opacity: 1;
+            }
+            .nav-link .brand-text::after {
+                content: attr(data-mobile-label);
+                font-size: 9px;
+            }
+            .sidebar .nav-link.install-app-button {
+                position: absolute;
+                top: 0;
+                right: 2px;
+                width: 36px;
+                min-width: 36px;
+                flex: 0 0 36px;
+            }
+            .theme-widget { gap: 9px; }
+            .theme-widget-title { white-space: nowrap; }
+            .color-options { gap: 9px; }
+            .main-wrapper { padding: 23px 14px 32px; }
+            .view-header { margin-bottom: 20px; }
+            .view-header-main .badge-tag { margin-bottom: 9px; font-size: 10px; }
+            .view-header-main h1 { font-size: 28px; }
+            .view-header-main p { font-size: 13px; }
+            .header-clock { width: 100%; text-align: center; }
+            .metrics-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+            .metrics-grid .metric-card:last-child { grid-column: auto; }
+            .metric-card { padding: 16px; }
+            .dashboard-grid { gap: 10px; }
+            .card-glass { padding: 17px; border-radius: 16px; }
+            .notes-stats { font-size: 11px; }
+            .notes-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .notes-actions .btn-saas { min-width: 0; padding: 9px 8px; font-size: 11px; }
+            .notes-library-row { gap: 8px; padding: 10px; }
+            .notes-library-row label { width: 100%; }
+            .notes-select { min-width: 0; }
+            .notes-format-toolbar { gap: 6px; }
+            .notes-format-group { gap: 3px; }
+            .notes-tool-btn { width: 34px; height: 34px; }
+            .notes-format-select { max-width: 135px; }
+            .notes-paper-wrap { padding: 6px; }
+            .notes-editor { min-height: 52vh; padding: 24px 18px; font-size: 15px; }
+            .pomodoro-container { min-height: 0; padding: 28px 12px; }
+            .timer-circle-wrap { margin-bottom: 20px; }
+            .timer-time { font-size: 44px; }
+            .pomodoro-controls { width: 100%; }
+            .pomodoro-controls .btn-saas { flex: 1 1 42%; min-width: 0; padding: 10px 8px; font-size: 12px; }
+            .task-input-box { flex-direction: column; }
+            .task-input-box .btn-saas { width: 100%; justify-content: center; }
+            .task-filters { gap: 4px; }
+            .filter-btn { padding: 8px 10px; font-size: 12px; }
+            .task-item { padding: 10px; }
+            .ai-chat-box { height: min(48vh, 380px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
     
     </style>
 </head>
@@ -1332,10 +1677,10 @@
 
     <div class="app-container">
         <!-- BARRA LATERAL (SIDEBAR) -->
-        <aside class="sidebar collapsed" id="sidebar">
+        <aside class="sidebar" id="sidebar">
             <div>
                 <div class="brand">
-                    <div class="brand-logo" onclick="toggleSidebar()" title="Abrir / Cerrar menú" style="cursor: pointer;">F</div>
+                    <div class="brand-logo" onclick="toggleSidebar()" title="Abrir / Cerrar menú" style="cursor: pointer;"><img src="./icons/icon-192.png" alt="Logo de Fokuz"></div>
                     <span class="brand-text">Fokuz</span>
                     <button class="collapse-toggle" onclick="toggleSidebar()" title="Colapsar menú">
                         <i class="fa-solid fa-angles-left" id="collapseIcon"></i>
@@ -1344,33 +1689,33 @@
 
                 <ul class="nav-menu">
                     <li class="nav-item">
-                        <button class="nav-link active" onclick="switchView('dashboard', this)">
+                        <button class="nav-link active" aria-label="Dashboard" title="Dashboard" onclick="switchView('dashboard', this)">
                             <i class="fa-solid fa-chart-pie"></i>
-                            <span class="brand-text">Dashboard</span>
+                            <span class="brand-text" data-mobile-label="Inicio">Dashboard</span>
                         </button>
                     </li>
                     <li class="nav-item">
-                        <button class="nav-link" onclick="switchView('notes', this)">
+                        <button class="nav-link" aria-label="Bloc de Notas" title="Bloc de Notas" onclick="switchView('notes', this)">
                             <i class="fa-solid fa-pen-to-square"></i>
-                            <span class="brand-text">Bloc de Notas</span>
+                            <span class="brand-text" data-mobile-label="Notas">Bloc de Notas</span>
                         </button>
                     </li>
                     <li class="nav-item">
-                        <button class="nav-link" onclick="switchView('pomodoro', this)">
+                        <button class="nav-link" aria-label="Reloj Pomodoro" title="Reloj Pomodoro" onclick="switchView('pomodoro', this)">
                             <i class="fa-solid fa-stopwatch"></i>
-                            <span class="brand-text">Reloj Pomodoro</span>
+                            <span class="brand-text" data-mobile-label="Foco">Reloj Pomodoro</span>
                         </button>
                     </li>
                     <li class="nav-item">
-                        <button class="nav-link" onclick="switchView('tasks', this)">
+                        <button class="nav-link" aria-label="Gestor de Tareas" title="Gestor de Tareas" onclick="switchView('tasks', this)">
                             <i class="fa-solid fa-list-check"></i>
-                            <span class="brand-text">Gestor de Tareas</span>
+                            <span class="brand-text" data-mobile-label="Tareas">Gestor de Tareas</span>
                         </button>
                     </li>
                     <li class="nav-item">
-                        <button class="nav-link" onclick="switchView('ai', this)">
+                        <button class="nav-link" aria-label="Asistente IA" title="Asistente IA" onclick="switchView('ai', this)">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            <span class="brand-text">Asistente IA</span>
+                            <span class="brand-text" data-mobile-label="IA">Asistente IA</span>
                         </button>
                     </li>
                 </ul>
@@ -1384,10 +1729,10 @@
             <div class="theme-widget">
                 <div class="theme-widget-title brand-text">Color de Entorno</div>
                 <div class="color-options">
-                    <div class="color-dot purple active" onclick="setTheme('purple', this)"></div>
-                    <div class="color-dot blue" onclick="setTheme('blue', this)"></div>
-                    <div class="color-dot emerald" onclick="setTheme('emerald', this)"></div>
-                    <div class="color-dot sunset" onclick="setTheme('sunset', this)"></div>
+                    <div class="color-dot purple active" onclick="setTheme('purple', this)" title="Morado"></div>
+                    <div class="color-dot blue" onclick="setTheme('blue', this)" title="Azul"></div>
+                    <div class="color-dot emerald" onclick="setTheme('emerald', this)" title="Verde"></div>
+                    <div class="color-dot sunset" onclick="setTheme('sunset', this)" title="Atardecer"></div>
                 </div>
             </div>
         </aside>
@@ -2180,18 +2525,40 @@
                 return true;
             });
 
+            if (filtered.length === 0) {
+                const emptyState = document.createElement('li');
+                emptyState.className = 'task-empty-state';
+                emptyState.innerHTML = tasks.length === 0
+                    ? '<i class="fa-regular fa-circle-check" aria-hidden="true"></i><strong>Tu lista empieza aquí</strong>Añade una tarea y organiza tu día paso a paso.'
+                    : currentFilter === 'pending'
+                        ? '<i class="fa-solid fa-check" aria-hidden="true"></i><strong>Todo al día</strong>No tienes tareas pendientes.'
+                        : '<i class="fa-regular fa-folder-open" aria-hidden="true"></i><strong>Aún no hay tareas completadas</strong>Cuando termines una tarea, aparecerá aquí.';
+                container.appendChild(emptyState);
+            }
+
             filtered.forEach((task, index) => {
                 const li = document.createElement('li');
                 li.className = `task-item ${task.completed ? 'completed' : ''}`;
-                li.innerHTML = `
-                    <div class="task-left">
-                        <div class="task-checkbox" onclick="toggleTask(${task.id})">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-                        <span>${task.text}</span>
-                    </div>
-                    <button class="btn-delete" onclick="deleteTask(${task.id})"><i class="fa-solid fa-trash"></i></button>
-                `;
+                const taskLeft = document.createElement('div');
+                taskLeft.className = 'task-left';
+                const checkbox = document.createElement('button');
+                checkbox.type = 'button';
+                checkbox.className = 'task-checkbox';
+                checkbox.setAttribute('aria-label', task.completed ? 'Marcar como pendiente' : 'Completar tarea');
+                checkbox.setAttribute('aria-pressed', String(task.completed));
+                checkbox.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i>';
+                checkbox.addEventListener('click', () => toggleTask(task.id));
+                const taskText = document.createElement('span');
+                taskText.textContent = task.text;
+                taskLeft.append(checkbox, taskText);
+
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'btn-delete';
+                deleteButton.setAttribute('aria-label', 'Eliminar tarea');
+                deleteButton.innerHTML = '<i class="fa-solid fa-trash" aria-hidden="true"></i>';
+                deleteButton.addEventListener('click', () => deleteTask(task.id));
+                li.append(taskLeft, deleteButton);
                 container.appendChild(li);
             });
 
