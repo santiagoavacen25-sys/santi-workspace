@@ -2435,6 +2435,11 @@
                 radial-gradient(ellipse 46% 38% at 55% 48%,rgba(105,159,210,.09),transparent 100%),
                 linear-gradient(135deg,#f6f6fb,#f0eff8 56%,#f6f6fb);
         }
+        .ambient-glow { display: none; }
+        .sidebar, .sidebar.collapsed { backdrop-filter: none; }
+        .card-glass { backdrop-filter: none; }
+        .appearance-modal { backdrop-filter: blur(8px); }
+        .appearance-panel { animation-duration: 460ms; }
         .chat-msg.ai-response .chat-bubble { animation-name: aiReplyBubbleLite; }
         @keyframes aiReplyBubbleLite { from { opacity: 0; transform: translateY(7px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .appearance-preview { background: radial-gradient(ellipse at 55% 50%,color-mix(in srgb,var(--primary) 15%,transparent),transparent 100%),rgba(255,255,255,.018); }
@@ -2447,7 +2452,19 @@
         html[data-mode="light"] .chat-msg.user .chat-bubble::before { background: #d9fdd3; }
         html[data-mode="light"] .ai-chat-box::-webkit-scrollbar-thumb { background: rgba(40,36,54,.16); }
 
+        /* Evitar filtros y animaciones dobles en cada panel al cambiar de sección. */
+        .section-view.active > .view-header, .section-view.active > .metrics-grid, .section-view.active > .dashboard-grid,
+        .section-view.active > .dashboard-shortcuts, .section-view.active > .planner-layout, .section-view.active > .task-dashboard-stats,
+        .section-view.active > .task-manager-card, .section-view.active > .ai-assistant-card, .section-view.active > .pomodoro-container { animation: none; }
+        .section-view.active { animation: none; }
+        .section-view.active.view-entering { animation: fokuzViewIn 360ms cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes fokuzViewIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 520px), (prefers-reduced-motion: reduce) {
+            .ambient-glow { display: none; }
+            .card-glass, .sidebar, .appearance-modal { backdrop-filter: none; }
+        }
         @media (max-width: 768px) { .chat-msg { max-width: 94%; } }
+        @media (prefers-reduced-motion: reduce) { .section-view.active.view-entering { animation: none !important; } }
     
     </style>
 </head>
@@ -2957,20 +2974,28 @@
            1. PARTICLES CANVAS ENGINE
            ========================================================================== */
         const canvas = document.getElementById('bgCanvas');
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
         let particles = [];
+        let canvasFrame = 0;
+        let lastCanvasPaint = 0;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const lowPowerDevice = (navigator.hardwareConcurrency || 4) <= 4;
 
         function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+            if (!ctx) return;
+            const scale = Math.min(window.devicePixelRatio || 1, 1.25);
+            canvas.width = Math.round(window.innerWidth * scale);
+            canvas.height = Math.round(window.innerHeight * scale);
+            canvas.style.width = `${window.innerWidth}px`;
+            canvas.style.height = `${window.innerHeight}px`;
+            ctx.setTransform(scale, 0, 0, scale, 0, 0);
+            initCanvas();
         }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
 
         class Particle {
             constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
+                this.x = Math.random() * window.innerWidth;
+                this.y = Math.random() * window.innerHeight;
                 this.size = Math.random() * 2 + 0.5;
                 this.speedX = (Math.random() - 0.5) * 0.4;
                 this.speedY = (Math.random() - 0.5) * 0.4;
@@ -2979,8 +3004,8 @@
             update() {
                 this.x += this.speedX;
                 this.y += this.speedY;
-                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                if (this.x < 0 || this.x > window.innerWidth) this.speedX *= -1;
+                if (this.y < 0 || this.y > window.innerHeight) this.speedY *= -1;
             }
             draw() {
                 ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
@@ -2992,22 +3017,39 @@
 
         function initCanvas() {
             particles = [];
-            for (let i = 0; i < 45; i++) {
+            const canAnimate = !reducedMotion.matches && !lowPowerDevice && !window.matchMedia('(pointer: coarse)').matches && window.innerWidth > 700;
+            const particleCount = canAnimate ? Math.min(30, Math.round(window.innerWidth / 42)) : 0;
+            for (let i = 0; i < particleCount; i++) {
                 particles.push(new Particle());
             }
         }
 
-        function animateCanvas() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animateCanvas);
+        function animateCanvas(timestamp = 0) {
+            if (!ctx || document.hidden || particles.length === 0 || reducedMotion.matches) {
+                canvasFrame = 0;
+                return;
+            }
+            if (timestamp - lastCanvasPaint >= 1000 / 30) {
+                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+                lastCanvasPaint = timestamp;
+            }
+            canvasFrame = requestAnimationFrame(animateCanvas);
         }
 
-        initCanvas();
-        animateCanvas();
+        function refreshCanvas() {
+            if (canvasFrame) cancelAnimationFrame(canvasFrame);
+            resizeCanvas();
+            if (!document.hidden && particles.length) animateCanvas();
+        }
+
+        window.addEventListener('resize', refreshCanvas, { passive: true });
+        document.addEventListener('visibilitychange', refreshCanvas);
+        reducedMotion.addEventListener?.('change', refreshCanvas);
+        refreshCanvas();
 
         /* ==========================================================================
            2. NAVIGATION & THEME CONTROLLER
