@@ -2201,6 +2201,21 @@
         .nav-brand-icon { width: 25px; height: 25px; min-width: 25px; border: 1px solid color-mix(in srgb,var(--primary-light) 23%,transparent); border-radius: 8px; object-fit: cover; transition: transform 220ms ease; }
         .nav-link:hover .nav-brand-icon { transform: translateY(-2px) scale(1.08); }
         .sidebar-footer { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--border); }
+        .preferences-launcher, .install-app-button {
+            display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 54px; padding: 8px 10px;
+            border: 1px solid transparent; border-radius: 13px; background: transparent; color: var(--text-main); text-align: left; cursor: pointer;
+            transition: transform 240ms cubic-bezier(.2,.8,.2,1), background 220ms ease, border-color 220ms ease, box-shadow 240ms ease;
+        }
+        .preferences-launcher:hover, .install-app-button:hover { transform: translateY(-2px); border-color: var(--border); background: rgba(255,255,255,.045); }
+        .preferences-launcher-icon, .install-app-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border: 1px solid color-mix(in srgb,var(--primary-light) 18%,transparent); border-radius: 11px; background: color-mix(in srgb,var(--primary) 12%,transparent); color: var(--primary-light); }
+        .preferences-launcher-copy, .install-app-button > span:nth-child(2) { display: grid; min-width: 0; gap: 3px; }
+        .preferences-launcher-copy strong, .install-app-button strong { font-size: 11px; }
+        .preferences-launcher-copy small, .install-app-button small { overflow: hidden; color: var(--text-dim); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+        .preferences-chevron, .install-app-arrow { margin-left: auto; color: var(--text-dim); font-size: 10px; transition: transform 220ms ease; }
+        .preferences-launcher:hover .preferences-chevron, .install-app-button:hover .install-app-arrow { transform: translateX(3px); color: var(--primary-light); }
+        .sidebar.collapsed .sidebar-footer { align-items: center; }
+        .sidebar.collapsed .preferences-launcher, .sidebar.collapsed .install-app-button { justify-content: center; width: 50px; min-height: 48px; padding: 6px; }
+        .sidebar.collapsed .preferences-launcher-copy, .sidebar.collapsed .preferences-chevron, .sidebar.collapsed .install-app-button > span:nth-child(2), .sidebar.collapsed .install-app-arrow { display: none; }
         .sidebar-animating .nav-item { animation: sidebarItemIn 430ms cubic-bezier(.16,1,.3,1) both; }
         .sidebar-animating .nav-item:nth-child(2) { animation-delay: 24ms; }
         .sidebar-animating .nav-item:nth-child(3) { animation-delay: 48ms; }
@@ -2209,8 +2224,126 @@
         .sidebar-animating .nav-item:nth-child(6) { animation-delay: 120ms; }
         @keyframes sidebarItemIn { from { opacity: .62; transform: translateX(-7px) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
 
+        .appearance-modal[hidden] { display: none; }
+        body.modal-open { overflow: hidden; }
+        .appearance-modal { position: fixed; inset: 0; z-index: 1800; display: grid; place-items: center; overflow-y: auto; padding: 24px; background: rgba(6,7,12,.72); backdrop-filter: blur(20px) saturate(.85); animation: appearanceBackdropIn 260ms ease both; }
+        .appearance-modal.is-closing { animation: appearanceBackdropOut 200ms ease both; pointer-events: none; }
+        .appearance-modal.is-closing .appearance-panel { animation: appearancePanelOut 200ms cubic-bezier(.4,0,1,1) both; }
+        .appearance-panel { --panel-accent: var(--primary); position: relative; width: min(100%, 900px); max-height: min(850px, calc(100dvh - 48px)); overflow: auto; border: 1px solid rgba(255,255,255,.12); border-radius: 27px; background: radial-gradient(ellipse at 80% 0%, color-mix(in srgb,var(--primary) 12%,transparent),transparent 38%), linear-gradient(145deg,#181922,#111218 68%); color: #f6f4f8; box-shadow: 0 42px 130px rgba(0,0,0,.6),0 0 75px color-mix(in srgb,var(--primary) 13%,transparent),inset 0 1px rgba(255,255,255,.07); animation: appearancePanelIn 620ms cubic-bezier(.16,1,.3,1) both; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.16) transparent; }
+        .appearance-panel-header { display: flex; align-items: center; justify-content: space-between; padding: 19px 24px; border-bottom: 1px solid rgba(255,255,255,.075); }
+        .appearance-panel-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; letter-spacing: -.4px; }
+        .appearance-panel-brand img { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; }
+        .appearance-panel-brand small { margin-left: 6px; color: #858291; font-size: 8px; letter-spacing: 1.3px; }
+        .appearance-close { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.1); border-radius: 11px; background: rgba(255,255,255,.045); color: #bcb9c5; cursor: pointer; transition: transform 220ms ease,background 220ms ease,color 220ms ease; }
+        .appearance-close:hover { transform: rotate(90deg); background: rgba(255,255,255,.1); color: white; }
+        .appearance-panel-content { padding: 28px 32px 22px; }
+        .appearance-panel-copy { position: relative; z-index: 2; max-width: 480px; animation: appearanceContentIn 650ms 80ms cubic-bezier(.16,1,.3,1) both; }
+        .appearance-overline { display: inline-flex; align-items: center; gap: 8px; color: color-mix(in srgb,var(--primary-light) 83%,white); font-size: 9px; font-weight: 800; letter-spacing: 1.4px; }
+        .appearance-panel-copy h2 { margin: 13px 0 8px; font-size: clamp(33px,5vw,50px); line-height: .99; letter-spacing: -.075em; }
+        .appearance-panel-copy h2 span { color: #9a96a5; }
+        .appearance-panel-copy p { max-width: 360px; color: #a09dab; font-size: 12px; line-height: 1.6; }
+        .appearance-preview { position: absolute; top: 60px; right: 32px; display: grid; place-items: center; width: 320px; height: 174px; overflow: hidden; border: 1px solid color-mix(in srgb,var(--primary) 17%,rgba(255,255,255,.08)); border-radius: 21px; background: radial-gradient(ellipse at 55% 50%,color-mix(in srgb,var(--primary) 17%,transparent),transparent 66%),rgba(255,255,255,.018); perspective: 650px; }
+        .preview-window { position: relative; z-index: 1; width: 205px; height: 123px; overflow: hidden; border: 1px solid rgba(255,255,255,.18); border-radius: 13px; background: rgba(24,25,34,.9); box-shadow: 0 16px 36px rgba(0,0,0,.36); transform: rotateY(-13deg) rotateX(4deg) rotateZ(-3deg); animation: previewFloat 4s ease-in-out infinite; }
+        .preview-window-top { display: flex; align-items: center; gap: 4px; height: 21px; padding: 0 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+        .preview-window-top > span { width: 5px; height: 5px; border-radius: 50%; background: #ff6b6b; }.preview-window-top > span:nth-child(2) { background: #ffd166; }.preview-window-top > span:nth-child(3) { background: #5de0a1; }
+        .preview-window-top > i { margin-left: auto; color: var(--primary-light); font-size: 8px; }
+        .preview-window-content { display: grid; grid-template-columns: 39px 1fr; height: calc(100% - 21px); }
+        .preview-mini-sidebar { display: grid; align-content: start; justify-items: center; gap: 9px; padding-top: 10px; border-right: 1px solid rgba(255,255,255,.07); }
+        .preview-mini-sidebar b { width: 13px; height: 13px; border-radius: 4px; background: var(--gradient); }.preview-mini-sidebar i { width: 15px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.17); }.preview-mini-sidebar i:first-of-type { background: var(--primary-light); }
+        .preview-mini-main { display: grid; align-content: start; gap: 8px; padding: 12px; }.preview-mini-main > b { width: 59px; height: 6px; border-radius: 4px; background: rgba(255,255,255,.76); }.preview-mini-main > span { width: 78px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.2); }.preview-mini-main > div { display: flex; gap: 5px; margin-top: 2px; }.preview-mini-main > div i { width: 36px; height: 25px; border: 1px solid rgba(255,255,255,.08); border-radius: 5px; background: color-mix(in srgb,var(--primary) 15%,rgba(255,255,255,.06)); }.preview-mini-main footer { width: 100%; height: 14px; border-radius: 4px; background: rgba(255,255,255,.035); }
+        .preview-orbit { position: absolute; width: 220px; height: 220px; border: 1px solid rgba(255,255,255,.055); border-radius: 50%; animation: previewOrbit 20s linear infinite; }.preview-orbit-one { width: 275px; height: 120px; transform: rotate(-25deg); }.preview-orbit-two { width: 170px; height: 230px; transform: rotate(31deg); animation-direction: reverse; }
+        .appearance-panel-options { position: relative; z-index: 2; margin-top: 28px; animation: appearanceContentIn 650ms 150ms cubic-bezier(.16,1,.3,1) both; }
+        .appearance-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+        .appearance-section-heading > div > span, .appearance-section-heading > span { display: block; margin-bottom: 4px; color: #8b8796; font-size: 8px; font-weight: 800; letter-spacing: 1.25px; }
+        .appearance-section-heading h3, .appearance-custom-section .appearance-section-heading strong { color: #f1eff5; font-size: 12px; font-weight: 700; }
+        .appearance-section-heading > small { color: #c7b7ff; font-size: 10px; font-weight: 700; }
+        .palette-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+        .palette-choice { position: relative; min-width: 0; overflow: hidden; padding: 7px 7px 9px; border: 1px solid rgba(255,255,255,.085); border-radius: 14px; background: rgba(255,255,255,.025); color: #c3bfca; text-align: left; cursor: pointer; transition: transform 280ms cubic-bezier(.2,.8,.2,1),border-color 220ms ease,background 220ms ease,box-shadow 260ms ease; }
+        .palette-choice:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.05); }
+        .palette-choice[aria-pressed="true"] { transform: translateY(-2px); border-color: color-mix(in srgb,var(--palette-a) 78%,white); background: color-mix(in srgb,var(--palette-a) 11%,rgba(255,255,255,.035)); box-shadow: 0 0 0 2px color-mix(in srgb,var(--palette-a) 18%,transparent),0 8px 22px rgba(0,0,0,.16); color: white; }
+        .palette-choice-art { display: flex; align-items: center; gap: 6px; height: 45px; margin-bottom: 8px; padding: 7px; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; background: linear-gradient(120deg,color-mix(in srgb,var(--palette-a) 52%,#171820),color-mix(in srgb,var(--palette-b) 28%,#101116)); }
+        .palette-choice-art i { width: 25%; height: 24px; border: 1px solid rgba(255,255,255,.11); border-radius: 5px; background: rgba(255,255,255,.075); }.palette-choice-art i:first-child { width: 17%; background: color-mix(in srgb,var(--palette-a) 65%,transparent); }.palette-choice-art i:last-child { flex: 1; background: linear-gradient(135deg,color-mix(in srgb,var(--palette-a) 42%,transparent),rgba(255,255,255,.04)); }
+        .palette-choice > span:nth-child(2) { display: inline-block; padding-left: 4px; font-size: 10px; font-weight: 700; }
+        .palette-choice > b { float: right; width: 9px; height: 9px; margin: 2px 4px 0 0; border-radius: 50%; background: linear-gradient(135deg,var(--palette-a),var(--palette-b)); box-shadow: 0 0 10px color-mix(in srgb,var(--palette-a) 55%,transparent); }
+        .theme-purple { --palette-a:#a855f7; --palette-b:#6366f1; }.theme-blue { --palette-a:#38bdf8; --palette-b:#2563eb; }.theme-emerald { --palette-a:#34d399; --palette-b:#059669; }.theme-sunset { --palette-a:#fb923c; --palette-b:#db2777; }
+        .appearance-panel-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.07); }
+        .appearance-panel .appearance-modes { max-width: 265px; background: rgba(0,0,0,.2); }
+        .appearance-panel .appearance-mode { min-height: 36px; border-color: transparent; color: #a6a2b1; font-size: 10px; }.appearance-panel .appearance-mode[aria-pressed="true"] { border-color: rgba(255,255,255,.12); background: linear-gradient(135deg,color-mix(in srgb,var(--primary) 35%,#282630),rgba(255,255,255,.06)); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08); }
+        .appearance-custom-section .appearance-section-heading { align-items: flex-start; flex-direction: column; gap: 0; margin-bottom: 10px; }.appearance-panel .background-picker-row { max-width: 265px; }.appearance-panel .background-picker-hint { color: #aaa6b3; font-size: 10px; }
+        .appearance-panel-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px 18px; border-top: 1px solid rgba(255,255,255,.07); }
+        .appearance-panel-footer > span { color: #858291; font-size: 9px; }.appearance-panel-footer > span i { margin-right: 5px; color: #56d69b; }
+        .appearance-done { display: flex; align-items: center; gap: 10px; padding: 10px 15px; border: 1px solid color-mix(in srgb,var(--primary-light) 25%,transparent); border-radius: 11px; background: linear-gradient(120deg,var(--primary),color-mix(in srgb,var(--primary) 48%,#4346d8)); color: #fff; cursor: pointer; font: inherit; font-size: 11px; font-weight: 750; box-shadow: 0 6px 20px var(--primary-glow); transition: transform 200ms ease,box-shadow 220ms ease; }.appearance-done:hover { transform: translateY(-2px); box-shadow: 0 10px 27px var(--primary-glow); }
+        @keyframes appearanceBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes appearanceBackdropOut { to { opacity: 0; } }
+        @keyframes appearancePanelIn { 0% { opacity: 0; transform: translateY(35px) scale(.94); filter: blur(12px); } 68% { opacity: 1; transform: translateY(-4px) scale(1.008); filter: blur(0); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes appearancePanelOut { to { opacity: 0; transform: translateY(16px) scale(.97); filter: blur(5px); } }
+        @keyframes appearanceContentIn { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes previewFloat { 0%,100% { transform: rotateY(-13deg) rotateX(4deg) rotateZ(-3deg) translateY(0); } 50% { transform: rotateY(-9deg) rotateX(2deg) rotateZ(-1deg) translateY(-5px); } }
+        @keyframes previewOrbit { to { rotate: 360deg; } }
+
+        html[data-mode="light"] .appearance-panel { background: radial-gradient(ellipse at 80% 0%,color-mix(in srgb,var(--primary) 12%,transparent),transparent 38%),linear-gradient(145deg,#fff,#f1f0f6 68%); color: #272530; border-color: rgba(40,36,54,.12); box-shadow: 0 42px 130px rgba(30,28,40,.24),0 0 65px color-mix(in srgb,var(--primary) 13%,transparent); }
+        html[data-mode="light"] .appearance-panel-header, html[data-mode="light"] .appearance-panel-footer, html[data-mode="light"] .appearance-panel-bottom { border-color: rgba(40,36,54,.1); }
+        html[data-mode="light"] .appearance-panel-brand small, html[data-mode="light"] .appearance-panel-copy p, html[data-mode="light"] .appearance-panel-footer > span, html[data-mode="light"] .appearance-custom-section .background-picker-hint { color: #777482; }
+        html[data-mode="light"] .appearance-panel-copy h2, html[data-mode="light"] .appearance-section-heading h3, html[data-mode="light"] .appearance-custom-section .appearance-section-heading strong { color: #272530; }
+        html[data-mode="light"] .appearance-panel-copy h2 span { color: #858291; }
+        html[data-mode="light"] .appearance-preview { background: radial-gradient(ellipse at 55% 50%,color-mix(in srgb,var(--primary) 13%,transparent),transparent 66%),rgba(40,36,54,.025); }
+        html[data-mode="light"] .preview-window { background: rgba(255,255,255,.91); border-color: rgba(40,36,54,.12); }
+        html[data-mode="light"] .preview-window-top, html[data-mode="light"] .preview-mini-sidebar { border-color: rgba(40,36,54,.09); }
+        html[data-mode="light"] .preview-mini-sidebar i, html[data-mode="light"] .preview-mini-main > span { background: rgba(40,36,54,.16); }
+        html[data-mode="light"] .preview-mini-main > b { background: rgba(40,36,54,.65); }
+        html[data-mode="light"] .preview-mini-main footer { background: rgba(40,36,54,.055); }
+        html[data-mode="light"] .palette-choice { color: #5c5967; border-color: rgba(40,36,54,.1); background: rgba(255,255,255,.5); }
+        html[data-mode="light"] .palette-choice[aria-pressed="true"] { color: #272530; }
+        html[data-mode="light"] .palette-choice:hover { background: #fff; }
+        html[data-mode="light"] .appearance-panel .appearance-modes { background: rgba(40,36,54,.055); }
+        html[data-mode="light"] .appearance-panel .appearance-mode { color: #686574; }
+        html[data-mode="light"] .appearance-panel .appearance-mode[aria-pressed="true"] { color: #272530; background: color-mix(in srgb,var(--primary) 13%,white); border-color: color-mix(in srgb,var(--primary) 24%,white); }
+        html[data-mode="light"] .appearance-close { color: #5c5967; border-color: rgba(40,36,54,.12); background: rgba(40,36,54,.035); }
+        html[data-mode="light"] .appearance-close:hover { color: #272530; background: rgba(40,36,54,.08); }
         .section-view.active.view-entering { animation: viewIncoming 560ms cubic-bezier(.16,1,.3,1) both; }
         @keyframes viewIncoming { from { opacity: 0; filter: blur(8px); transform: translateX(calc(var(--view-motion, 1) * 22px)) scale(.975); } 68% { opacity: 1; filter: blur(0); transform: translateX(calc(var(--view-motion, 1) * -2px)) scale(1.006); } to { opacity: 1; transform: translateX(0) scale(1); } }
+        @media (max-width: 768px) {
+            .sidebar, .sidebar.collapsed { min-height: 0; }
+            .app-container > aside.sidebar.collapsed { width: 100%; flex: 0 0 auto; }
+            .collapse-toggle { display: none; }
+            .sidebar-footer { display: flex; justify-content: flex-end; gap: 7px; padding-top: 7px; }
+            .preferences-launcher, .install-app-button { width: auto; min-height: 38px; padding: 4px 8px; gap: 7px; }
+            .preferences-launcher-icon, .install-app-icon { width: 28px; height: 28px; border-radius: 9px; }
+            .preferences-launcher-copy strong, .install-app-button strong { font-size: 10px; }
+            .preferences-launcher-copy small, .install-app-button small { display: none; }
+            .preferences-chevron, .install-app-arrow { display: none; }
+            .sidebar.collapsed .preferences-launcher, .sidebar.collapsed .install-app-button { width: auto; min-height: 38px; padding: 4px 8px; }
+            .sidebar.collapsed .preferences-launcher-copy, .sidebar.collapsed .install-app-button > span:nth-child(2) { display: grid; }
+            .appearance-modal { align-items: center; padding: 14px; }
+            .appearance-panel { max-height: calc(100dvh - 28px); border-radius: 22px; }
+            .appearance-panel-content { padding: 23px 22px 18px; }
+            .appearance-preview { top: 63px; right: 20px; width: 230px; height: 142px; opacity: .72; }
+            .appearance-panel-copy { max-width: 55%; }
+            .appearance-panel-copy h2 { font-size: clamp(29px,6vw,43px); }
+            .appearance-panel-copy p { max-width: 270px; font-size: 11px; }
+            .appearance-panel-options { margin-top: 24px; }
+        @media (max-width: 520px) {
+            .sidebar-footer { justify-content: center; }
+            .preferences-launcher, .install-app-button { flex: 1; justify-content: center; }
+            .appearance-preview { display: none; }
+            .appearance-panel-header { padding: 14px 16px; }
+            .appearance-panel-content { padding: 20px 16px 15px; }
+            .appearance-panel-copy { max-width: 100%; }
+            .appearance-panel-copy h2 { font-size: 33px; }
+            .appearance-panel-copy p { font-size: 10px; }
+            .appearance-panel-options { margin-top: 19px; }
+            .palette-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+            .palette-choice-art { height: 37px; }
+            .appearance-panel-bottom { gap: 12px; margin-top: 15px; padding-top: 14px; }
+            .appearance-panel .appearance-mode { min-height: 32px; gap: 4px; padding: 5px 4px; font-size: 9px; }
+            .appearance-panel-footer { padding: 12px 16px 14px; }
+            .appearance-panel-footer > span { max-width: 55%; font-size: 8px; line-height: 1.5; }
+            .appearance-done { padding: 9px 12px; }
+        @media (prefers-reduced-motion: reduce) {
+            .appearance-modal, .appearance-panel, .appearance-panel-copy, .appearance-panel-options, .preview-window, .preview-orbit, .ai-chat-intro, .sidebar-animating .nav-item { animation: none !important; }
+            .palette-choice:hover, .preferences-launcher:hover, .install-app-button:hover { transform: none; }
+            .section-view.active.view-entering { animation: none !important; }
+        }
     
     </style>
 </head>
@@ -2272,39 +2405,19 @@
                         </button>
                     </li>
                 </ul>
-                <button class="nav-link install-app-button" id="installAppButton" type="button" onclick="installApp()">
-                    <i class="fa-solid fa-download"></i>
-                    <span class="brand-text">Instalar app</span>
-                </button>
             </div>
 
-            <!-- Selector de Temas de Color -->
-            <div class="theme-widget">
-                <div class="theme-widget-title brand-text">Personaliza Fokuz</div>
-                <div class="appearance-label"><i class="fa-solid fa-swatchbook"></i> Color de entorno</div>
-                <div class="color-options">
-                    <button class="color-dot purple" type="button" onclick="setTheme('purple', this)" title="Morado" aria-label="Tema morado" aria-pressed="true"></button>
-                    <button class="color-dot blue" type="button" onclick="setTheme('blue', this)" title="Azul" aria-label="Tema azul" aria-pressed="false"></button>
-                    <button class="color-dot emerald" type="button" onclick="setTheme('emerald', this)" title="Verde" aria-label="Tema verde" aria-pressed="false"></button>
-                    <button class="color-dot sunset" type="button" onclick="setTheme('sunset', this)" title="Atardecer" aria-label="Tema atardecer" aria-pressed="false"></button>
-                </div>
-                <div class="appearance-controls">
-                    <div>
-                        <div class="appearance-label"><i class="fa-solid fa-circle-half-stroke"></i> Apariencia</div>
-                        <div class="appearance-modes" role="group" aria-label="Modo de color">
-                            <button class="appearance-mode" id="darkModeButton" type="button" onclick="setAppearanceMode('dark')" aria-pressed="true"><i class="fa-solid fa-moon"></i> Oscuro</button>
-                            <button class="appearance-mode" id="lightModeButton" type="button" onclick="setAppearanceMode('light')" aria-pressed="false"><i class="fa-solid fa-sun"></i> Claro</button>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="appearance-label" for="backgroundColorPicker"><i class="fa-solid fa-droplet"></i> Fondo personalizado</label>
-                        <div class="background-picker-row">
-                            <input class="background-picker" id="backgroundColorPicker" type="color" value="#8b5cf6" aria-label="Elegir color del fondo" onchange="setBackgroundColor(this.value)">
-                            <span class="background-picker-hint">Elige un tono para darle tu propio ambiente.</span>
-                            <button class="background-reset" type="button" onclick="resetBackgroundColor()" title="Restablecer fondo" aria-label="Restablecer fondo"><i class="fa-solid fa-rotate-left"></i></button>
-                        </div>
-                    </div>
-                </div>
+            <div class="sidebar-footer">
+                <button class="preferences-launcher" type="button" onclick="openAppearanceSettings()" aria-label="Personalizar Fokuz" title="Personalizar Fokuz" aria-haspopup="dialog" aria-controls="appearanceModal">
+                    <span class="preferences-launcher-icon"><i class="fa-solid fa-sliders"></i></span>
+                    <span class="preferences-launcher-copy"><strong>Personalizar</strong><small>Tu espacio, a tu estilo</small></span>
+                    <i class="fa-solid fa-chevron-right preferences-chevron" aria-hidden="true"></i>
+                </button>
+                <button class="install-app-button" id="installAppButton" type="button" onclick="installApp()" aria-label="Instalar Fokuz" title="Instalar Fokuz">
+                    <span class="install-app-icon"><i class="fa-solid fa-arrow-down-to-bracket"></i></span>
+                    <span><strong>Instalar Fokuz</strong><small>En tu dispositivo</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square install-app-arrow" aria-hidden="true"></i>
+                </button>
             </div>
         </aside>
 
@@ -2662,6 +2775,50 @@
     </div>
 
     <!-- JS INTERACTIVO COMPLETO -->
+    <div id="appearanceModal" class="appearance-modal" role="dialog" aria-modal="true" aria-labelledby="appearanceTitle" aria-describedby="appearanceDescription" hidden onclick="if (event.target === this) closeAppearanceSettings()">
+        <section class="appearance-panel">
+            <header class="appearance-panel-header">
+                <div class="appearance-panel-brand"><img src="./icons/icon-192.png" alt=""><span>Fokuz <small>STUDIO</small></span></div>
+                <button class="appearance-close" type="button" onclick="closeAppearanceSettings()" aria-label="Cerrar personalización"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <div class="appearance-panel-content">
+                <div class="appearance-panel-copy">
+                    <span class="appearance-overline"><i class="fa-solid fa-wand-magic-sparkles"></i> HECHO A TU MEDIDA</span>
+                    <h2 id="appearanceTitle">Tu espacio,<br><span>a tu manera.</span></h2>
+                    <p id="appearanceDescription">Combina colores y luz para crear un lugar que se sienta tuyo.</p>
+                </div>
+                <div class="appearance-preview" aria-hidden="true">
+                    <div class="preview-window">
+                        <div class="preview-window-top"><span></span><span></span><span></span><i class="fa-solid fa-sparkles"></i></div>
+                        <div class="preview-window-content"><div class="preview-mini-sidebar"><b></b><i></i><i></i><i></i></div><div class="preview-mini-main"><b></b><span></span><div><i></i><i></i><i></i></div><footer></footer></div></div>
+                    </div>
+                    <span class="preview-orbit preview-orbit-one"></span><span class="preview-orbit preview-orbit-two"></span>
+                </div>
+                <div class="appearance-panel-options">
+                    <div class="appearance-section-heading"><div><span>01 / PALETA</span><h3>Elige tu ambiente</h3></div><small id="selectedThemeName">Amatista</small></div>
+                    <div class="palette-grid" role="group" aria-label="Color de entorno">
+                        <button class="palette-choice theme-purple" type="button" data-theme-choice="purple" onclick="setTheme('purple', this)" aria-label="Amatista" aria-pressed="true"><span class="palette-choice-art"><i></i><i></i><i></i></span><span>Amatista</span><b></b></button>
+                        <button class="palette-choice theme-blue" type="button" data-theme-choice="blue" onclick="setTheme('blue', this)" aria-label="Océano" aria-pressed="false"><span class="palette-choice-art"><i></i><i></i><i></i></span><span>Océano</span><b></b></button>
+                        <button class="palette-choice theme-emerald" type="button" data-theme-choice="emerald" onclick="setTheme('emerald', this)" aria-label="Jardín" aria-pressed="false"><span class="palette-choice-art"><i></i><i></i><i></i></span><span>Jardín</span><b></b></button>
+                        <button class="palette-choice theme-sunset" type="button" data-theme-choice="sunset" onclick="setTheme('sunset', this)" aria-label="Atardecer" aria-pressed="false"><span class="palette-choice-art"><i></i><i></i><i></i></span><span>Atardecer</span><b></b></button>
+                    </div>
+                    <div class="appearance-panel-bottom">
+                        <div class="appearance-mode-section"><div class="appearance-section-heading"><div><span>02 / LUMINOSIDAD</span><h3>Elige tu luz</h3></div></div>
+                            <div class="appearance-modes" role="group" aria-label="Modo de color">
+                                <button class="appearance-mode" id="darkModeButton" type="button" onclick="setAppearanceMode('dark')" aria-pressed="true"><i class="fa-solid fa-moon"></i> Oscuro</button>
+                                <button class="appearance-mode" id="lightModeButton" type="button" onclick="setAppearanceMode('light')" aria-pressed="false"><i class="fa-solid fa-sun"></i> Claro</button>
+                            </div>
+                        </div>
+                        <div class="appearance-custom-section"><label class="appearance-section-heading" for="backgroundColorPicker"><span>03 / TU TOQUE</span><strong>Fondo a medida</strong></label>
+                            <div class="background-picker-row"><input class="background-picker" id="backgroundColorPicker" type="color" value="#8b5cf6" aria-label="Elegir color del fondo" onchange="setBackgroundColor(this.value)"><span class="background-picker-hint">Prueba cualquier color</span><button class="background-reset" type="button" onclick="resetBackgroundColor()" title="Restablecer fondo" aria-label="Restablecer fondo"><i class="fa-solid fa-rotate-left"></i></button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="appearance-panel-footer"><span><i class="fa-solid fa-check"></i> Tus cambios se guardan automáticamente</span><button class="appearance-done" type="button" onclick="closeAppearanceSettings()">Listo <i class="fa-solid fa-arrow-right"></i></button></footer>
+        </section>
+    </div>
+
     <div id="installHelpModal" class="install-modal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-describedby="installModalDescription" hidden onclick="if (event.target === this) closeInstallHelp()">
         <div class="install-modal-card">
             <button class="install-modal-close" type="button" aria-label="Cerrar" onclick="closeInstallHelp()"><i class="fa-solid fa-xmark"></i></button>
@@ -2790,13 +2947,58 @@
         function setTheme(themeName, el) {
             if (!['purple', 'blue', 'emerald', 'sunset'].includes(themeName)) return;
             document.documentElement.setAttribute('data-theme', themeName);
-            document.querySelectorAll('.color-dot').forEach(dot => {
-                const active = dot === el || dot.classList.contains(themeName);
-                dot.classList.toggle('active', active);
-                dot.setAttribute('aria-pressed', String(active));
+            document.querySelectorAll('[data-theme-choice]').forEach(choice => {
+                const active = choice.dataset.themeChoice === themeName;
+                choice.setAttribute('aria-pressed', String(active));
             });
+            const themeNames = { purple: 'Amatista', blue: 'Océano', emerald: 'Jardín', sunset: 'Atardecer' };
+            document.getElementById('selectedThemeName').textContent = themeNames[themeName];
             localStorage.setItem('santi_theme_pro', themeName);
         }
+
+        let appearanceReturnFocus = null;
+        let appearanceCloseTimer = null;
+
+        function openAppearanceSettings() {
+            const modal = document.getElementById('appearanceModal');
+            window.clearTimeout(appearanceCloseTimer);
+            appearanceReturnFocus = document.querySelector('.preferences-launcher');
+            modal.hidden = false;
+            modal.classList.remove('is-closing');
+            document.body.classList.add('modal-open');
+            modal.querySelector('.appearance-close').focus();
+        }
+
+        function closeAppearanceSettings() {
+            const modal = document.getElementById('appearanceModal');
+            if (modal.hidden || modal.classList.contains('is-closing')) return;
+            modal.classList.add('is-closing');
+            document.body.classList.remove('modal-open');
+            appearanceCloseTimer = window.setTimeout(() => {
+                modal.hidden = true;
+                modal.classList.remove('is-closing');
+                if (appearanceReturnFocus?.isConnected) appearanceReturnFocus.focus();
+            }, 220);
+        }
+
+        document.getElementById('appearanceModal').addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                closeAppearanceSettings();
+                return;
+            }
+            if (event.key !== 'Tab') return;
+            const modal = event.currentTarget;
+            const focusable = [...modal.querySelectorAll('button:not([disabled]), input:not([disabled])')].filter(el => !el.hidden);
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
 
         function setAppearanceMode(mode) {
             if (!['dark', 'light'].includes(mode)) return;
@@ -2813,6 +3015,8 @@
             if (!/^#[\da-f]{6}$/i.test(color)) return;
             document.documentElement.style.setProperty('--user-background', color);
             document.getElementById('backgroundColorPicker').value = color;
+            const browserThemeColor = document.querySelector('meta[name="theme-color"]');
+            if (browserThemeColor) browserThemeColor.content = color;
             localStorage.setItem('fokuz_background_color', color);
         }
 
