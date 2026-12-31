@@ -1350,14 +1350,14 @@
         .sidebar,
         .sidebar.collapsed {
             width: 252px;
-            flex: 0 0 auto;
+            flex: 0 0 252px;
             padding: 26px 16px;
             background: var(--bg-sidebar);
             border-right-color: var(--border);
             box-shadow: 12px 0 40px rgba(0, 0, 0, 0.12);
         }
 
-        .sidebar.collapsed { width: 82px; }
+        .sidebar.collapsed { width: 82px; flex-basis: 82px; }
         .brand { gap: 12px; margin: 0 6px 36px; }
         .brand-logo {
             min-width: 42px;
@@ -1409,6 +1409,8 @@
         .theme-widget { background: rgba(255, 255, 255, 0.025); }
         .main-wrapper {
             max-width: 1440px;
+            min-width: 0;
+            width: auto;
             padding: clamp(28px, 4.5vw, 64px);
         }
         .view-header { margin-bottom: 30px; }
@@ -1525,6 +1527,143 @@
         }
         .task-empty-state i { display: block; margin-bottom: 10px; color: var(--primary-light); font-size: 22px; }
         .task-empty-state strong { display: block; margin-bottom: 3px; color: var(--text-main); }
+
+        /* Navegación con estados visibles e iconos con microinteracciones. */
+        .nav-section-label { display: flex; align-items: center; gap: 10px; margin: 0 10px 12px; color: var(--text-dim); font-size: 10px; font-weight: 800; letter-spacing: 1.25px; }
+        .nav-section-line { height: 1px; flex: 1; background: var(--border); }
+        .sidebar.collapsed .nav-section-label { justify-content: center; margin: 0 0 12px; }
+        .sidebar.collapsed .nav-section-label .brand-text { display: none; }
+        .nav-link { position: relative; }
+        .nav-link::before { content: ''; position: absolute; left: -1px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 4px 4px 0; background: var(--primary-light); transform: scaleY(0); transition: transform 220ms ease; }
+        .nav-link.active::before { transform: scaleY(1); }
+        .nav-link i { transition: transform 220ms ease, color 220ms ease; }
+        .nav-link:hover i { transform: translateY(-2px) scale(1.08); }
+        .nav-link.active i { animation: navIconPop 360ms cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes navIconPop { 50% { transform: scale(1.2) rotate(-7deg); } }
+
+        /* Calendario semanal con cuadrícula horaria y eventos coloreados. */
+        .planner-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, .9fr); align-items: start; gap: 16px; }
+        .planner-calendar-card, .planner-form-card { min-width: 0; }
+        .planner-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+        .planner-eyebrow { display: block; margin-bottom: 6px; color: var(--primary-light); font-size: 10px; font-weight: 800; letter-spacing: 1.3px; }
+        .planner-toolbar h2, .planner-form-heading h2 { color: var(--text-main); font-size: 21px; letter-spacing: -.6px; }
+        .planner-nav { display: flex; align-items: center; gap: 7px; }
+        .planner-icon-button, .planner-today-button { min-width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,.035); color: var(--text-main); cursor: pointer; transition: var(--transition); }
+        .planner-icon-button:hover, .planner-today-button:hover { border-color: var(--primary); background: rgba(139,92,246,.12); transform: translateY(-1px); }
+        .planner-today-button { padding: 0 12px; font-size: 12px; font-weight: 700; }
+        .planner-week-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+        .planner-day-button { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; padding: 9px 3px; border: 1px solid transparent; border-radius: 13px; background: transparent; color: var(--text-muted); cursor: pointer; transition: var(--transition); }
+        .planner-day-button span:first-child { font-size: 10px; font-weight: 700; text-transform: uppercase; }
+        .planner-day-button span:last-child { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 11px; color: var(--text-main); font-size: 13px; font-weight: 700; }
+        .planner-day-button:hover { background: rgba(255,255,255,.045); }
+        .planner-day-button.selected { border-color: rgba(167,139,250,.2); background: rgba(139,92,246,.1); color: var(--primary-light); }
+        .planner-day-button.selected span:last-child { background: var(--gradient); color: white; box-shadow: 0 4px 12px var(--primary-glow); }
+        .planner-day-button.is-today span:last-child { box-shadow: inset 0 0 0 1px var(--primary-light); }
+        .planner-day-summary { min-height: 40px; padding: 13px 0 5px; color: var(--text-muted); font-size: 12px; }
+        .planner-timeline-scroll { max-height: 650px; overflow: auto; overscroll-behavior: contain; scrollbar-color: rgba(148,163,184,.25) transparent; }
+        .planner-timeline { --planner-hour-height: 64px; position: relative; min-width: 280px; height: calc(15 * var(--planner-hour-height)); margin-left: 51px; background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--planner-hour-height) - 1px), var(--border) calc(var(--planner-hour-height) - 1px), var(--border) var(--planner-hour-height)); }
+        .planner-hour-label { position: absolute; left: -52px; width: 42px; padding-right: 8px; color: var(--text-dim); font-size: 10px; font-weight: 600; text-align: right; transform: translateY(-50%); font-variant-numeric: tabular-nums; }
+        .planner-event { position: absolute; z-index: 1; left: 7px; right: 7px; display: flex; flex-direction: column; gap: 4px; min-height: 44px; overflow: hidden; padding: 8px 10px; border-left: 3px solid var(--event-color, var(--primary)); border-radius: 8px 12px 12px 8px; background: color-mix(in srgb, var(--event-color, var(--primary)) 16%, rgba(24,27,38,.92)); color: var(--text-main); animation: eventIn 280ms ease both; }
+        .planner-event strong { overflow: hidden; font-size: 12px; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+        .planner-event span { overflow: hidden; color: var(--text-muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+        .planner-event-delete { position: absolute; top: 5px; right: 5px; display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 7px; background: rgba(0,0,0,.2); color: var(--text-muted); cursor: pointer; opacity: 0; transition: opacity 160ms ease, color 160ms ease; }
+        .planner-event:hover .planner-event-delete, .planner-event-delete:focus-visible { opacity: 1; }
+        .planner-event-delete:hover { color: #fecaca; }
+        .planner-now-line { position: absolute; z-index: 2; left: -5px; right: 0; height: 2px; background: #fb7185; pointer-events: none; }
+        .planner-now-line::before { content: ''; position: absolute; top: -4px; left: -3px; width: 10px; height: 10px; border-radius: 50%; background: #fb7185; box-shadow: 0 0 12px rgba(251,113,133,.55); }
+        .planner-form-heading { display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+        .planner-form-icon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(167,139,250,.2); border-radius: 13px; background: rgba(139,92,246,.13); color: var(--primary-light); }
+        .planner-form-heading h2 { font-size: 16px; }
+        .planner-form-heading p { margin-top: 4px; color: var(--text-muted); font-size: 11px; }
+        .planner-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 10px; padding-top: 18px; }
+        .planner-field { display: flex; flex-direction: column; gap: 7px; color: var(--text-muted); font-size: 11px; font-weight: 700; }
+        .planner-field span, .planner-repeat-field legend span { color: var(--text-dim); font-weight: 500; }
+        .planner-field-full { grid-column: 1 / -1; }
+        .planner-field .task-input { width: 100%; min-width: 0; min-height: 42px; padding: 10px 11px; color-scheme: dark; font-size: 12px; }
+        .planner-repeat-field { grid-column: 1 / -1; min-width: 0; border: 0; }
+        .planner-repeat-field legend { margin-bottom: 9px; color: var(--text-muted); font-size: 11px; font-weight: 700; }
+        .planner-repeat-days { display: flex; gap: 8px; }
+        .planner-repeat-days label { cursor: pointer; }
+        .planner-repeat-days input { position: absolute; opacity: 0; pointer-events: none; }
+        .planner-repeat-days span { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 50%; color: var(--text-muted); font-size: 10px; font-weight: 700; transition: var(--transition); }
+        .planner-repeat-days input:checked + span { border-color: var(--primary); background: var(--gradient); color: white; box-shadow: 0 3px 10px var(--primary-glow); }
+        .planner-repeat-days input:focus-visible + span { outline: 2px solid var(--primary-light); outline-offset: 2px; }
+        .planner-submit { grid-column: 1 / -1; justify-content: center; width: 100%; margin-top: 2px; }
+        .planner-upcoming { margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--border); }
+        .planner-upcoming h3 { margin-bottom: 9px; color: var(--text-main); font-size: 12px; }
+        .planner-upcoming-list { display: grid; gap: 7px; }
+        .planner-upcoming-item { display: flex; align-items: center; gap: 9px; padding: 9px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,.025); }
+        .planner-upcoming-item i { color: var(--primary-light); }
+        .planner-upcoming-item span { overflow: hidden; color: var(--text-muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+        .planner-empty { position: absolute; inset: 42% 10px auto; color: var(--text-dim); font-size: 12px; text-align: center; }
+        @keyframes eventIn { from { opacity: 0; transform: translateY(5px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        /* Tareas: metadatos, prioridad, búsqueda y resumen de progreso. */
+        .task-dashboard-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: -8px 0 16px; }
+        .task-stat { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.025); }
+        .task-stat-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 11px; background: rgba(139,92,246,.13); color: var(--primary-light); }
+        .task-stat strong { display: block; color: var(--text-main); font-size: 18px; }
+        .task-stat span { color: var(--text-muted); font-size: 10px; }
+        .task-composer { padding: 18px; border: 1px solid var(--border); border-radius: 15px; background: rgba(255,255,255,.025); }
+        .task-title-field, .task-option-field { display: flex; flex-direction: column; gap: 7px; color: var(--text-muted); font-size: 11px; font-weight: 700; }
+        .task-title-field .task-input, .task-option-field .task-input { width: 100%; min-width: 0; min-height: 43px; padding: 10px 12px; color-scheme: dark; font-size: 12px; }
+        .task-options-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+        .task-add-button { justify-content: center; width: 100%; margin-top: 13px; }
+        .task-list-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 14px; }
+        .task-filters { flex-wrap: wrap; margin: 0; border: 0; }
+        .task-filters .filter-btn { border-color: transparent; }
+        .task-search { display: flex; align-items: center; gap: 7px; min-width: 150px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--text-dim); }
+        .task-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-main); font-size: 11px; }
+        .task-search input::placeholder { color: var(--text-dim); }
+        .task-item { gap: 12px; }
+        .task-item-main { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 6px; }
+        .task-left { align-items: flex-start; }
+        .task-left span { overflow-wrap: anywhere; }
+        .task-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+        .task-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border: 1px solid var(--border); border-radius: 7px; color: var(--text-muted); font-size: 9px; }
+        .task-tag.priority-high { border-color: rgba(248,113,113,.2); background: rgba(248,113,113,.08); color: #fca5a5; }
+        .task-tag.priority-low { color: var(--text-dim); }
+        .task-tag.due-overdue { color: #fca5a5; }
+        .task-actions { display: flex; flex: 0 0 auto; gap: 3px; }
+        .task-item.completed .task-meta { opacity: .55; }
+
+        /* Asistente IA: conversación burbujeante, foco y escritura animada. */
+        .ai-assistant-card { padding: 0; overflow: hidden; }
+        .ai-chat-header { display: flex; align-items: center; gap: 11px; padding: 16px 20px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,.02); }
+        .ai-avatar { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(167,139,250,.23); border-radius: 13px; background: linear-gradient(145deg,rgba(139,92,246,.25),rgba(99,102,241,.1)); color: #c4b5fd; }
+        .ai-avatar > span { position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border: 2px solid #171a24; border-radius: 50%; background: #34d399; }
+        .ai-chat-identity { display: grid; gap: 3px; }
+        .ai-chat-identity strong { font-size: 13px; }
+        .ai-chat-identity span { color: var(--text-muted); font-size: 10px; }
+        .ai-chat-identity span i { margin-right: 4px; color: #34d399; font-size: 7px; }
+        .ai-clear-button { display: flex; align-items: center; gap: 7px; margin-left: auto; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 10px; transition: var(--transition); }
+        .ai-clear-button:hover { border-color: var(--border-highlight); color: var(--text-main); }
+        .ai-chat-box { height: min(52vh, 500px); min-height: 300px; padding: 22px 20px; }
+        .chat-msg { display: flex; align-items: flex-end; gap: 9px; max-width: 88%; padding: 0; background: none !important; border: 0 !important; box-shadow: none !important; animation: chatMsgIn 300ms cubic-bezier(.2,.75,.25,1) both; }
+        .chat-msg.user { flex-direction: row-reverse; }
+        .chat-avatar { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border: 1px solid rgba(167,139,250,.16); border-radius: 10px; background: rgba(139,92,246,.12); color: var(--primary-light); font-size: 11px; }
+        .chat-msg.user .chat-avatar { border-color: rgba(255,255,255,.13); background: rgba(255,255,255,.1); color: white; }
+        .chat-bubble { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 15px 15px 15px 5px; background: rgba(255,255,255,.045); color: var(--text-main); font-size: 13px; line-height: 1.65; }
+        .chat-msg.user .chat-bubble { border-color: rgba(255,255,255,.13); border-radius: 15px 15px 5px 15px; background: var(--gradient); color: white; }
+        .chat-bubble time { color: var(--text-dim); font-size: 9px; }
+        .chat-msg.user .chat-bubble time { color: rgba(255,255,255,.7); text-align: right; }
+        .chat-msg.pending .chat-copy { display: flex; align-items: center; gap: 4px; min-height: 12px; font-size: 0; }
+        .chat-msg.pending .chat-copy::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--primary-light); box-shadow: 11px 0 var(--primary-light), 22px 0 var(--primary-light); animation: typingDots 900ms ease-in-out infinite; }
+        .chat-msg.pending .chat-bubble { min-width: 72px; }
+        @keyframes chatMsgIn { from { opacity: 0; transform: translateY(7px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes typingDots { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
+        .ai-prompt-heading { margin: 0 20px 8px; color: var(--text-dim); font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+        .ai-prompts { margin: 0 20px 14px; gap: 7px; }
+        .prompt-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 10px; font-size: 10px; }
+        .prompt-chip i { color: var(--primary-light); }
+        .ai-composer { display: flex; gap: 9px; margin: 0 20px; padding: 7px; border: 1px solid var(--border-highlight); border-radius: 14px; background: rgba(5,7,12,.4); transition: border-color 180ms ease, box-shadow 180ms ease; }
+        .ai-composer:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(139,92,246,.1); }
+        .ai-composer .task-input { min-width: 0; min-height: 42px; border: 0; background: transparent; box-shadow: none; }
+        .ai-composer .btn-saas { width: 42px; min-width: 42px; min-height: 42px; justify-content: center; padding: 0; border-radius: 11px; }
+        .ai-composer .btn-saas:disabled { opacity: .55; cursor: wait; }
+        .ai-request-status { margin: 6px 20px 0; }
+        .ai-disclaimer { padding: 0 20px 15px; color: var(--text-dim); font-size: 9px; text-align: center; }
+        .ai-disclaimer i { margin-right: 4px; }
         .metric-card { animation: cardEnter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
         .metric-card:nth-child(2) { animation-delay: 55ms; }
         .metric-card:nth-child(3) { animation-delay: 110ms; }
@@ -1535,8 +1674,12 @@
         @media (max-width: 900px) {
             .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .metrics-grid .metric-card:last-child { grid-column: 1 / -1; }
+            .planner-layout { grid-template-columns: minmax(0, 1fr); }
+            .planner-form-card { order: -1; }
         }
         @media (max-width: 768px) {
+            .app-container > .sidebar.sidebar { width: 100%; flex: 0 0 auto; }
+            .app-container > main.main-wrapper { width: 100%; max-width: none; min-width: 0; margin: 0; flex: 1 1 auto; }
             .sidebar, .sidebar.collapsed {
                 position: sticky;
                 top: 0;
@@ -1552,6 +1695,7 @@
             }
             .sidebar > div:first-child { position: relative; min-width: 0; }
             .sidebar .brand, .sidebar.collapsed .brand { margin: 0 2px 10px; gap: 10px; }
+            .nav-section-label { display: none; }
             .brand-logo { min-width: 36px; height: 36px; border-radius: 11px; }
             .sidebar .brand > .brand-text { font-size: 16px; }
             .nav-menu { gap: 5px; padding: 0 1px 2px; }
@@ -1585,6 +1729,17 @@
             .notes-toolbar { flex-direction: column; }
             .notes-actions { width: 100%; }
             .notes-actions .btn-saas { flex: 1 1 auto; justify-content: center; }
+            .planner-layout { gap: 12px; }
+            .planner-calendar-card { order: 1; }
+            .planner-form-card { order: 0; }
+            .planner-timeline-scroll { max-height: 520px; }
+            .task-list-toolbar { align-items: flex-start; flex-direction: column; }
+            .task-search { width: 100%; }
+            .ai-chat-box { min-height: 280px; }
+            .section-view, .view-header, .view-header-main { min-width: 0; max-width: 100%; }
+            .ai-assistant-card, .ai-chat-box { width: 100%; min-width: 0; max-width: 100%; }
+            .chat-msg { min-width: 0; max-width: 100%; }
+            .chat-bubble, .chat-copy { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
         }
         @media (max-width: 520px) {
             #bgCanvas { display: none; }
@@ -1661,6 +1816,32 @@
             .filter-btn { padding: 8px 10px; font-size: 12px; }
             .task-item { padding: 10px; }
             .ai-chat-box { height: min(48vh, 380px); }
+            .task-dashboard-stats { gap: 6px; }
+            .task-stat { flex-direction: column; align-items: flex-start; gap: 5px; padding: 10px; }
+            .task-stat-icon { width: 28px; height: 28px; font-size: 11px; }
+            .task-stat strong { font-size: 16px; }
+            .task-stat span { font-size: 9px; }
+            .task-options-row { grid-template-columns: 1fr 1fr; }
+            .task-option-field:last-child { grid-column: 1 / -1; }
+            .task-list-toolbar { gap: 8px; }
+            .task-filters { flex-wrap: nowrap; width: 100%; overflow-x: auto; }
+            .task-filters .filter-btn { flex: 0 0 auto; }
+            .planner-calendar-card, .planner-form-card { padding: 15px; }
+            .planner-week-strip { gap: 2px; }
+            .planner-day-button { padding: 8px 1px; }
+            .planner-day-button span:last-child { width: 30px; height: 30px; }
+            .planner-toolbar h2 { font-size: 18px; }
+            .planner-timeline { --planner-hour-height: 58px; }
+            .planner-repeat-days { justify-content: space-between; gap: 3px; }
+            .planner-repeat-days span { width: 28px; height: 28px; }
+            .ai-chat-header { padding: 13px; }
+            .ai-chat-box { min-height: 250px; padding: 16px 12px; }
+            .ai-prompts { margin-right: 12px; margin-left: 12px; }
+            .ai-prompt-heading { margin-right: 12px; margin-left: 12px; }
+            .ai-composer { margin-right: 12px; margin-left: 12px; }
+            .ai-request-status { margin-right: 12px; margin-left: 12px; }
+            .ai-disclaimer { padding-right: 12px; padding-left: 12px; }
+            .chat-msg { max-width: 96%; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -1687,6 +1868,7 @@
                     </button>
                 </div>
 
+                <div class="nav-section-label"><span class="brand-text">TU ESPACIO</span><span class="nav-section-line"></span></div>
                 <ul class="nav-menu">
                     <li class="nav-item">
                         <button class="nav-link active" aria-label="Dashboard" title="Dashboard" onclick="switchView('dashboard', this)">
@@ -1704,6 +1886,12 @@
                         <button class="nav-link" aria-label="Reloj Pomodoro" title="Reloj Pomodoro" onclick="switchView('pomodoro', this)">
                             <i class="fa-solid fa-stopwatch"></i>
                             <span class="brand-text" data-mobile-label="Foco">Reloj Pomodoro</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" aria-label="Calendario" title="Calendario" onclick="switchView('calendar', this)">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span class="brand-text" data-mobile-label="Agenda">Calendario</span>
                         </button>
                     </li>
                     <li class="nav-item">
@@ -1744,7 +1932,7 @@
             <section id="view-dashboard" class="section-view active">
                 <div class="view-header">
                     <div class="view-header-main">
-                        <div class="badge-tag"><i class="fa-solid fa-bolt"></i> Workspace Pro Edition</div>
+                        <div class="badge-tag"><i class="fa-solid fa-bolt"></i> Todo en un solo lugar</div>
                         <h1 id="welcomeGreeting">¡Hola, Santi! 👋</h1>
                         <p>Aquí tienes el resumen en tiempo real de tu productividad hoy.</p>
                     </div>
@@ -1779,13 +1967,13 @@
                     <div class="card-glass">
                         <h3><i class="fa-solid fa-rocket" style="color:var(--primary); margin-right:8px;"></i> Acceso Rápido</h3>
                         <p style="color: var(--text-muted); margin-top: 10px; font-size:14px; line-height: 1.6;">
-                            Usa las pestañas de la izquierda para acceder al Bloc de Notas con autoguardado, el Temporizador Pomodoro con alerta de sonido, tu lista interactiva de tareas o el Asistente IA conectado a Gemini.
+                            Organiza tus clases en el calendario, prioriza tus tareas, escribe en tus notas y enfócate con Pomodoro. Fokuz AI también está aquí para ayudarte.
                         </p>
                     </div>
                     <div class="card-glass">
                         <h3><i class="fa-solid fa-fire" style="color:var(--primary); margin-right:8px;"></i> Estado del Día</h3>
                         <p style="color: var(--text-muted); margin-top: 10px; font-size:14px;">
-                            ¡Todo configurado! Google Search Console ya tiene tu sitio indexado y tu espacio está listo para usar.
+                            Planea tu semana y conserva tus notas, tareas y horarios en este dispositivo.
                         </p>
                     </div>
                 </div>
@@ -1871,6 +2059,73 @@
                 </div>
             </section>
 
+            <!-- CALENDARIO Y PLANIFICADOR SEMANAL -->
+            <section id="view-calendar" class="section-view">
+                <div class="view-header">
+                    <div class="view-header-main">
+                        <div class="badge-tag"><i class="fa-solid fa-calendar-check"></i> Tu semana, bajo control</div>
+                        <h1>Calendario</h1>
+                        <p>Organiza tus clases, sesiones y actividades en una agenda visual.</p>
+                    </div>
+                </div>
+
+                <div class="planner-layout">
+                    <section class="card-glass planner-calendar-card" aria-label="Agenda diaria">
+                        <div class="planner-toolbar">
+                            <div>
+                                <span class="planner-eyebrow"><i class="fa-regular fa-calendar"></i> AGENDA</span>
+                                <h2 id="plannerDateTitle">Tu día</h2>
+                            </div>
+                            <div class="planner-nav">
+                                <button class="planner-icon-button" type="button" onclick="movePlannerDay(-1)" aria-label="Día anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button class="planner-today-button" type="button" onclick="goToPlannerToday()">Hoy</button>
+                                <button class="planner-icon-button" type="button" onclick="movePlannerDay(1)" aria-label="Día siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="planner-week-strip" id="plannerWeekStrip" aria-label="Seleccionar día"></div>
+                        <div class="planner-day-summary" id="plannerDaySummary" aria-live="polite"></div>
+                        <div class="planner-timeline-scroll">
+                            <div class="planner-timeline" id="plannerTimeline" aria-label="Horario del día"></div>
+                        </div>
+                    </section>
+
+                    <section class="card-glass planner-form-card" aria-labelledby="plannerFormTitle">
+                        <div class="planner-form-heading">
+                            <div class="planner-form-icon"><i class="fa-solid fa-calendar-plus"></i></div>
+                            <div><h2 id="plannerFormTitle">Añadir a tu agenda</h2><p>Clases, estudio o cualquier plan.</p></div>
+                        </div>
+                        <form id="plannerForm" class="planner-form" onsubmit="addPlannerEvent(event)">
+                            <label class="planner-field planner-field-full">Nombre de la actividad
+                                <input id="plannerTitle" class="task-input" type="text" maxlength="80" placeholder="Ej. Matemáticas" required>
+                            </label>
+                            <label class="planner-field planner-field-full">Materia o lugar <span>opcional</span>
+                                <input id="plannerLocation" class="task-input" type="text" maxlength="60" placeholder="Ej. Aula 204 · Edificio B">
+                            </label>
+                            <label class="planner-field">Empieza
+                                <input id="plannerStart" class="task-input" type="time" value="09:00" required>
+                            </label>
+                            <label class="planner-field">Termina
+                                <input id="plannerEnd" class="task-input" type="time" value="10:00" required>
+                            </label>
+                            <fieldset class="planner-repeat-field">
+                                <legend>Repetir cada semana <span>opcional</span></legend>
+                                <div class="planner-repeat-days" id="plannerRepeatDays">
+                                    <label><input type="checkbox" value="1"><span>L</span></label>
+                                    <label><input type="checkbox" value="2"><span>M</span></label>
+                                    <label><input type="checkbox" value="3"><span>X</span></label>
+                                    <label><input type="checkbox" value="4"><span>J</span></label>
+                                    <label><input type="checkbox" value="5"><span>V</span></label>
+                                    <label><input type="checkbox" value="6"><span>S</span></label>
+                                    <label><input type="checkbox" value="0"><span>D</span></label>
+                                </div>
+                            </fieldset>
+                            <button class="btn-saas planner-submit" type="submit"><i class="fa-solid fa-plus"></i> Guardar actividad</button>
+                        </form>
+                        <div class="planner-upcoming" id="plannerUpcoming"></div>
+                    </section>
+                </div>
+            </section>
+
             <!-- SECCIÓN 3: POMODORO TIMER -->
             <section id="view-pomodoro" class="section-view">
                 <div class="view-header">
@@ -1917,19 +2172,45 @@
                     </div>
                 </div>
 
-                <div class="card-glass">
-                    <div class="task-input-box">
-                        <input type="text" class="task-input" id="taskInput" placeholder="Añadir una nueva tarea o meta..." onkeypress="handleTaskKey(event)">
-                        <button class="btn-saas" onclick="addNewTask()"><i class="fa-solid fa-plus"></i> Agregar</button>
-                    </div>
+                <div class="task-dashboard-stats" id="taskDashboardStats" aria-live="polite"></div>
+                <div class="card-glass task-manager-card">
+                    <form class="task-composer" id="taskForm" onsubmit="addNewTask(event)">
+                        <label class="task-title-field" for="taskInput"><span>¿Qué necesitas hacer?</span>
+                            <input type="text" class="task-input" id="taskInput" maxlength="140" placeholder="Ej. Repasar apuntes de biología" required>
+                        </label>
+                        <div class="task-options-row">
+                            <label class="task-option-field">Área
+                                <select class="task-input" id="taskCategory">
+                                    <option value="Estudio">📚 Estudio</option>
+                                    <option value="Clase">🏫 Clase</option>
+                                    <option value="Personal">✨ Personal</option>
+                                    <option value="Proyecto">🚀 Proyecto</option>
+                                </select>
+                            </label>
+                            <label class="task-option-field">Prioridad
+                                <select class="task-input" id="taskPriority">
+                                    <option value="normal">Media</option>
+                                    <option value="high">Alta</option>
+                                    <option value="low">Baja</option>
+                                </select>
+                            </label>
+                            <label class="task-option-field">Fecha límite
+                                <input class="task-input" id="taskDueDate" type="date">
+                            </label>
+                        </div>
+                        <button class="btn-saas task-add-button" type="submit"><i class="fa-solid fa-plus"></i> Añadir tarea</button>
+                    </form>
 
-                    <div class="task-filters">
-                        <button class="filter-btn active" onclick="filterTasks('all', this)">Todas</button>
-                        <button class="filter-btn" onclick="filterTasks('pending', this)">Pendientes</button>
-                        <button class="filter-btn" onclick="filterTasks('completed', this)">Completadas</button>
+                    <div class="task-list-toolbar">
+                        <div class="task-filters" role="group" aria-label="Filtrar tareas">
+                            <button class="filter-btn active" type="button" onclick="filterTasks('all', this)">Todas</button>
+                            <button class="filter-btn" type="button" onclick="filterTasks('pending', this)">Pendientes</button>
+                            <button class="filter-btn" type="button" onclick="filterTasks('today', this)">Para hoy</button>
+                            <button class="filter-btn" type="button" onclick="filterTasks('completed', this)">Completadas</button>
+                        </div>
+                        <label class="task-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="taskSearch" type="search" placeholder="Buscar tarea…" aria-label="Buscar tareas" oninput="renderTasks()"></label>
                     </div>
-
-                    <ul class="task-list" id="taskListContainer">
+                    <ul class="task-list" id="taskListContainer" aria-live="polite">
                         <!-- Las tareas se generan dinámicamente -->
                     </ul>
                 </div>
@@ -1940,29 +2221,32 @@
                 <div class="view-header">
                     <div class="view-header-main">
                         <div class="badge-tag"><i class="fa-solid fa-robot"></i> Gemini AI</div>
-                        <h1>Fokuz AI Assistant</h1>
+                        <h1>Tu asistente IA</h1>
                         <p>Tu copiloto inteligente para resolver dudas y optimizar tu estudio.</p>
                     </div>
                 </div>
 
-                <div class="card-glass">
-                    <div class="ai-chat-box" id="aiChatBox">
-                        <div class="chat-msg bot">
-                    "¡Hola! Soy la IA de Fokuz, ¿en qué puedo ayudarte?" 
-                        </div>
+                <div class="card-glass ai-assistant-card">
+                    <div class="ai-chat-header">
+                        <div class="ai-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i><span></span></div>
+                        <div class="ai-chat-identity"><strong>Fokuz AI</strong><span><i class="fa-solid fa-circle"></i> Lista para ayudarte</span></div>
+                        <button class="ai-clear-button" type="button" onclick="clearAiChat()" title="Limpiar conversación"><i class="fa-solid fa-rotate-left"></i><span>Nuevo chat</span></button>
                     </div>
-
+                    <div class="ai-chat-box" id="aiChatBox" role="log" aria-live="polite" aria-label="Conversación con Fokuz AI">
+                        <div class="chat-msg bot"><span class="chat-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div class="chat-bubble"><span class="chat-copy">¡Hola! Soy Fokuz AI. Puedo ayudarte a organizar tus clases, preparar un plan de estudio o resolver tus dudas. ¿Qué hacemos hoy?</span><time>Ahora</time></div></div>
+                    </div>
+                    <div class="ai-prompt-heading"><span>PARA EMPEZAR</span></div>
                     <div class="ai-prompts">
-                        <div class="prompt-chip" onclick="usePrompt('¿Puedes crearme un plan de estudio rápido?')">📋 Plan de estudio</div>
-                        <div class="prompt-chip" onclick="usePrompt('Dame 3 técnicas para memorizar mejor.')">🧠 Tips de memoria</div>
-                        <div class="prompt-chip" onclick="usePrompt('¿Cómo organizo mis descansos hoy?')">⏱️ Tips Pomodoro</div>
+                        <button class="prompt-chip" type="button" onclick="usePrompt('¿Puedes crearme un plan de estudio rápido?')"><i class="fa-solid fa-list-check"></i> Plan de estudio</button>
+                        <button class="prompt-chip" type="button" onclick="usePrompt('Dame 3 técnicas para memorizar mejor.')"><i class="fa-solid fa-brain"></i> Técnicas de memoria</button>
+                        <button class="prompt-chip" type="button" onclick="usePrompt('¿Cómo organizo mis descansos hoy?')"><i class="fa-solid fa-clock"></i> Descansos Pomodoro</button>
                     </div>
-
-                    <div class="task-input-box" style="margin-bottom:0;">
-                        <input type="text" class="task-input" id="aiInput" maxlength="8000" placeholder="Escribe tu mensaje a la IA..." onkeypress="handleAiKey(event)">
-                        <button class="btn-saas" id="aiSendBtn" type="button" onclick="sendAiMessage()" aria-label="Enviar mensaje"><i class="fa-solid fa-paper-plane"></i></button>
+                    <div class="ai-composer">
+                        <input type="text" class="task-input" id="aiInput" maxlength="8000" placeholder="Escribe tu mensaje…" onkeypress="handleAiKey(event)" aria-label="Escribe un mensaje para Fokuz AI">
+                        <button class="btn-saas" id="aiSendBtn" type="button" onclick="sendAiMessage()" aria-label="Enviar mensaje"><i class="fa-solid fa-arrow-up"></i></button>
                     </div>
                     <span class="ai-request-status" id="aiRequestStatus" role="status" aria-live="polite"></span>
+                    <p class="ai-disclaimer"><i class="fa-solid fa-circle-info"></i> El asistente necesita conexión a internet para responder.</p>
                 </div>
             </section>
 
@@ -2053,10 +2337,16 @@
            ========================================================================== */
         function switchView(viewId, btnEl) {
             document.querySelectorAll('.section-view').forEach(v => v.classList.remove('active'));
-            document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.remove('active');
+                btn.removeAttribute('aria-current');
+            });
 
             document.getElementById(`view-${viewId}`).classList.add('active');
-            if(btnEl) btnEl.classList.add('active');
+            if(btnEl) {
+                btnEl.classList.add('active');
+                btnEl.setAttribute('aria-current', 'page');
+            }
         }
 
         function toggleSidebar() {
@@ -2514,29 +2804,61 @@
            ========================================================================== */
         let tasks = JSON.parse(localStorage.getItem('santi_tasks_pro') || '[]');
         let currentFilter = 'all';
+        let taskSearchQuery = '';
+
+        function localDateKey(date = new Date()) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function dateFromKey(key) {
+            const [year, month, day] = key.split('-').map(Number);
+            return new Date(year, month - 1, day, 12);
+        }
+
+        function formatTaskDate(key) {
+            if (!key) return '';
+            const date = dateFromKey(key);
+            if (key === localDateKey()) return 'Hoy';
+            if (key === localDateKey(new Date(Date.now() + 86400000))) return 'Mañana';
+            return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+        }
 
         function renderTasks() {
             const container = document.getElementById('taskListContainer');
             container.innerHTML = '';
+            taskSearchQuery = (document.getElementById('taskSearch')?.value || '').trim().toLocaleLowerCase('es');
 
             const filtered = tasks.filter(t => {
                 if (currentFilter === 'pending') return !t.completed;
                 if (currentFilter === 'completed') return t.completed;
+                if (currentFilter === 'today') return !t.completed && t.dueDate === localDateKey();
                 return true;
-            });
+            }).filter(task => !taskSearchQuery || `${task.text} ${task.category || ''}`.toLocaleLowerCase('es').includes(taskSearchQuery));
+
+            const priorityOrder = { high: 0, normal: 1, low: 2 };
+            filtered.sort((a, b) => Number(a.completed) - Number(b.completed) ||
+                (priorityOrder[a.priority] ?? 1) - (priorityOrder[b.priority] ?? 1) ||
+                (a.dueDate || '9999-12-31').localeCompare(b.dueDate || '9999-12-31'));
 
             if (filtered.length === 0) {
                 const emptyState = document.createElement('li');
                 emptyState.className = 'task-empty-state';
-                emptyState.innerHTML = tasks.length === 0
+                emptyState.innerHTML = taskSearchQuery
+                    ? '<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><strong>No encontramos tareas</strong>Prueba con otra búsqueda.'
+                    : tasks.length === 0
                     ? '<i class="fa-regular fa-circle-check" aria-hidden="true"></i><strong>Tu lista empieza aquí</strong>Añade una tarea y organiza tu día paso a paso.'
                     : currentFilter === 'pending'
                         ? '<i class="fa-solid fa-check" aria-hidden="true"></i><strong>Todo al día</strong>No tienes tareas pendientes.'
+                        : currentFilter === 'today'
+                            ? '<i class="fa-regular fa-sun" aria-hidden="true"></i><strong>Tu día está despejado</strong>No hay tareas con fecha límite para hoy.'
                         : '<i class="fa-regular fa-folder-open" aria-hidden="true"></i><strong>Aún no hay tareas completadas</strong>Cuando termines una tarea, aparecerá aquí.';
                 container.appendChild(emptyState);
             }
 
-            filtered.forEach((task, index) => {
+            filtered.forEach(task => {
                 const li = document.createElement('li');
                 li.className = `task-item ${task.completed ? 'completed' : ''}`;
                 const taskLeft = document.createElement('div');
@@ -2550,36 +2872,83 @@
                 checkbox.addEventListener('click', () => toggleTask(task.id));
                 const taskText = document.createElement('span');
                 taskText.textContent = task.text;
-                taskLeft.append(checkbox, taskText);
+                const taskMain = document.createElement('div');
+                taskMain.className = 'task-item-main';
+                taskMain.appendChild(taskText);
+                const meta = document.createElement('div');
+                meta.className = 'task-meta';
 
+                const categoryTag = document.createElement('span');
+                categoryTag.className = 'task-tag';
+                categoryTag.textContent = task.category || 'Estudio';
+                meta.appendChild(categoryTag);
+
+                const priority = task.priority || 'normal';
+                const priorityTag = document.createElement('span');
+                priorityTag.className = `task-tag priority-${priority}`;
+                priorityTag.innerHTML = `<i class="fa-solid ${priority === 'high' ? 'fa-arrow-up' : priority === 'low' ? 'fa-arrow-down' : 'fa-minus'}" aria-hidden="true"></i> ${priority === 'high' ? 'Prioridad alta' : priority === 'low' ? 'Prioridad baja' : 'Prioridad media'}`;
+                meta.appendChild(priorityTag);
+
+                if (task.dueDate) {
+                    const dueTag = document.createElement('span');
+                    dueTag.className = `task-tag ${!task.completed && task.dueDate < localDateKey() ? 'due-overdue' : ''}`;
+                    dueTag.innerHTML = `<i class="fa-regular fa-calendar" aria-hidden="true"></i> ${formatTaskDate(task.dueDate)}`;
+                    meta.appendChild(dueTag);
+                }
+                taskMain.appendChild(meta);
+                taskLeft.append(checkbox, taskMain);
+
+                const actions = document.createElement('div');
+                actions.className = 'task-actions';
+                const editButton = document.createElement('button');
+                editButton.type = 'button';
+                editButton.className = 'btn-delete task-edit-button';
+                editButton.setAttribute('aria-label', 'Editar tarea');
+                editButton.innerHTML = '<i class="fa-solid fa-pen" aria-hidden="true"></i>';
+                editButton.addEventListener('click', () => editTask(task.id));
                 const deleteButton = document.createElement('button');
                 deleteButton.type = 'button';
                 deleteButton.className = 'btn-delete';
                 deleteButton.setAttribute('aria-label', 'Eliminar tarea');
                 deleteButton.innerHTML = '<i class="fa-solid fa-trash" aria-hidden="true"></i>';
                 deleteButton.addEventListener('click', () => deleteTask(task.id));
-                li.append(taskLeft, deleteButton);
+                actions.append(editButton, deleteButton);
+                li.append(taskLeft, actions);
                 container.appendChild(li);
             });
 
             const pendingCount = tasks.filter(t => !t.completed).length;
+            const todayCount = tasks.filter(t => !t.completed && t.dueDate === localDateKey()).length;
+            const doneCount = tasks.filter(t => t.completed).length;
             const dashTaskCount = document.getElementById('dashTaskCount');
             if(dashTaskCount) dashTaskCount.textContent = pendingCount;
+            const stats = document.getElementById('taskDashboardStats');
+            if (stats) {
+                stats.innerHTML = `
+                    <div class="task-stat"><div class="task-stat-icon"><i class="fa-solid fa-list-check"></i></div><div><strong>${pendingCount}</strong><span>Pendientes</span></div></div>
+                    <div class="task-stat"><div class="task-stat-icon"><i class="fa-regular fa-sun"></i></div><div><strong>${todayCount}</strong><span>Para hoy</span></div></div>
+                    <div class="task-stat"><div class="task-stat-icon"><i class="fa-solid fa-check"></i></div><div><strong>${doneCount}</strong><span>Completadas</span></div></div>`;
+            }
 
             localStorage.setItem('santi_tasks_pro', JSON.stringify(tasks));
         }
 
-        function addNewTask() {
+        function addNewTask(event) {
+            event?.preventDefault();
             const input = document.getElementById('taskInput');
             if (!input.value.trim()) return;
 
             tasks.push({
                 id: Date.now(),
                 text: input.value.trim(),
-                completed: false
+                completed: false,
+                category: document.getElementById('taskCategory').value,
+                priority: document.getElementById('taskPriority').value,
+                dueDate: document.getElementById('taskDueDate').value
             });
-            input.value = '';
+            document.getElementById('taskForm').reset();
             renderTasks();
+            input.focus();
         }
 
         function handleTaskKey(e) {
@@ -2596,9 +2965,20 @@
             renderTasks();
         }
 
+        function editTask(id) {
+            const task = tasks.find(item => item.id === id);
+            if (!task) return;
+            const updatedText = prompt('Editar tarea', task.text);
+            if (updatedText === null) return;
+            const cleanText = updatedText.trim();
+            if (!cleanText) return;
+            task.text = cleanText.slice(0, 140);
+            renderTasks();
+        }
+
         function filterTasks(filter, el) {
             currentFilter = filter;
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('#view-tasks .filter-btn').forEach(btn => btn.classList.remove('active'));
             if(el) el.classList.add('active');
             renderTasks();
         }
@@ -2606,7 +2986,198 @@
         renderTasks();
 
         /* ==========================================================================
-           7. GEMINI AI ASSISTANT
+           7. CALENDARIO SEMANAL Y AGENDA DE CLASES
+           ========================================================================== */
+        const PLANNER_STORAGE_KEY = 'fokuz_planner_events_v1';
+        let plannerEvents = [];
+        try {
+            plannerEvents = JSON.parse(localStorage.getItem(PLANNER_STORAGE_KEY) || '[]');
+            if (!Array.isArray(plannerEvents)) plannerEvents = [];
+        } catch (error) {
+            console.warn('No se pudo leer la agenda guardada:', error);
+        }
+        let selectedPlannerDate = localDateKey();
+        const plannerColors = ['#9b87f5', '#38bdf8', '#34d399', '#fb923c', '#f472b6', '#facc15'];
+
+        function plannerDayEvents(dateKey) {
+            const dayOfWeek = dateFromKey(dateKey).getDay();
+            return plannerEvents.filter(item => item.date === dateKey || (dateKey >= item.date && Array.isArray(item.repeatDays) && item.repeatDays.includes(dayOfWeek)))
+                .sort((a, b) => a.start.localeCompare(b.start));
+        }
+
+        function persistPlannerEvents() {
+            localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(plannerEvents));
+        }
+
+        function renderPlannerWeek() {
+            const selectedDate = dateFromKey(selectedPlannerDate);
+            const monday = new Date(selectedDate);
+            monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+            const strip = document.getElementById('plannerWeekStrip');
+            strip.innerHTML = '';
+            for (let dayIndex = 0; dayIndex < 7; dayIndex += 1) {
+                const day = new Date(monday);
+                day.setDate(monday.getDate() + dayIndex);
+                const key = localDateKey(day);
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = `planner-day-button ${key === selectedPlannerDate ? 'selected' : ''} ${key === localDateKey() ? 'is-today' : ''}`;
+                button.setAttribute('aria-pressed', String(key === selectedPlannerDate));
+                button.setAttribute('aria-label', day.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }));
+                const weekday = document.createElement('span');
+                weekday.textContent = day.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '');
+                const dateNumber = document.createElement('span');
+                dateNumber.textContent = day.getDate();
+                button.append(weekday, dateNumber);
+                button.addEventListener('click', () => {
+                    selectedPlannerDate = key;
+                    renderPlanner();
+                });
+                strip.appendChild(button);
+            }
+        }
+
+        function renderPlanner() {
+            renderPlannerWeek();
+            const date = dateFromKey(selectedPlannerDate);
+            document.getElementById('plannerDateTitle').textContent = date.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+            const events = plannerDayEvents(selectedPlannerDate);
+            document.getElementById('plannerDaySummary').textContent = events.length === 0
+                ? 'Un día libre para enfocarte en lo que importa.'
+                : `${events.length} ${events.length === 1 ? 'actividad programada' : 'actividades programadas'}`;
+
+            const timeline = document.getElementById('plannerTimeline');
+            timeline.innerHTML = '';
+            const hourHeight = Number.parseFloat(getComputedStyle(timeline).getPropertyValue('--planner-hour-height')) || 64;
+            const startHour = 7;
+            const endHour = 22;
+            for (let hour = startHour; hour <= endHour; hour += 1) {
+                const label = document.createElement('span');
+                label.className = 'planner-hour-label';
+                label.style.top = `${(hour - startHour) * hourHeight}px`;
+                label.textContent = `${String(hour).padStart(2, '0')}:00`;
+                timeline.appendChild(label);
+            }
+
+            if (events.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'planner-empty';
+                empty.textContent = 'No hay actividades en tu agenda';
+                timeline.appendChild(empty);
+            }
+
+            events.forEach((item, index) => {
+                const startMinutes = item.start.split(':').reduce((hours, minutes) => hours * 60 + Number(minutes), 0);
+                const endMinutes = item.end.split(':').reduce((hours, minutes) => hours * 60 + Number(minutes), 0);
+                const top = Math.max(0, (startMinutes - startHour * 60) / 60 * hourHeight);
+                const bottom = Math.min((endHour - startHour) * hourHeight, (endMinutes - startHour * 60) / 60 * hourHeight);
+                if (bottom <= 0 || top >= (endHour - startHour) * hourHeight) return;
+                const eventCard = document.createElement('article');
+                eventCard.className = 'planner-event';
+                eventCard.style.top = `${top}px`;
+                eventCard.style.height = `${Math.max(44, bottom - top - 2)}px`;
+                eventCard.style.setProperty('--event-color', plannerColors[index % plannerColors.length]);
+                const title = document.createElement('strong');
+                title.textContent = item.title;
+                const detail = document.createElement('span');
+                detail.textContent = `${item.start}–${item.end}${item.location ? ` · ${item.location}` : ''}`;
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'planner-event-delete';
+                deleteButton.setAttribute('aria-label', `Eliminar ${item.title}${item.repeatDays?.length ? ' de todos los días repetidos' : ''}`);
+                deleteButton.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+                deleteButton.addEventListener('click', () => deletePlannerEvent(item.id));
+                eventCard.append(title, detail, deleteButton);
+                timeline.appendChild(eventCard);
+            });
+
+            const now = new Date();
+            if (selectedPlannerDate === localDateKey() && now.getHours() >= startHour && now.getHours() < endHour) {
+                const nowLine = document.createElement('div');
+                nowLine.className = 'planner-now-line';
+                nowLine.style.top = `${((now.getHours() - startHour) * 60 + now.getMinutes()) / 60 * hourHeight}px`;
+                nowLine.setAttribute('aria-label', 'Hora actual');
+                timeline.appendChild(nowLine);
+            }
+            renderPlannerUpcoming(events);
+        }
+
+        function renderPlannerUpcoming(events) {
+            const upcoming = document.getElementById('plannerUpcoming');
+            const list = events.slice(0, 3);
+            upcoming.innerHTML = '<h3>En este día</h3>';
+            if (!list.length) {
+                const empty = document.createElement('div');
+                empty.className = 'planner-upcoming-item';
+                empty.innerHTML = '<i class="fa-regular fa-calendar"></i><span>Aún no has agregado nada.</span>';
+                upcoming.appendChild(empty);
+                return;
+            }
+            const items = document.createElement('div');
+            items.className = 'planner-upcoming-list';
+            list.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'planner-upcoming-item';
+                row.innerHTML = '<i class="fa-regular fa-clock" aria-hidden="true"></i>';
+                const text = document.createElement('span');
+                text.textContent = `${item.start} · ${item.title}`;
+                row.appendChild(text);
+                items.appendChild(row);
+            });
+            upcoming.appendChild(items);
+        }
+
+        function addPlannerEvent(event) {
+            event.preventDefault();
+            const title = document.getElementById('plannerTitle').value.trim();
+            const start = document.getElementById('plannerStart').value;
+            const end = document.getElementById('plannerEnd').value;
+            if (!title || !start || !end || end <= start) {
+                document.getElementById('plannerEnd').setCustomValidity('La hora de término debe ser posterior a la de inicio.');
+                document.getElementById('plannerEnd').reportValidity();
+                document.getElementById('plannerEnd').setCustomValidity('');
+                return;
+            }
+            const repeatDays = [...document.querySelectorAll('#plannerRepeatDays input:checked')].map(input => Number(input.value));
+            plannerEvents.push({
+                id: `event-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                title,
+                location: document.getElementById('plannerLocation').value.trim(),
+                start,
+                end,
+                date: selectedPlannerDate,
+                repeatDays
+            });
+            persistPlannerEvents();
+            document.getElementById('plannerForm').reset();
+            document.getElementById('plannerStart').value = '09:00';
+            document.getElementById('plannerEnd').value = '10:00';
+            renderPlanner();
+            document.getElementById('plannerTitle').focus();
+        }
+
+        function deletePlannerEvent(id) {
+            plannerEvents = plannerEvents.filter(item => item.id !== id);
+            persistPlannerEvents();
+            renderPlanner();
+        }
+
+        function movePlannerDay(amount) {
+            const date = dateFromKey(selectedPlannerDate);
+            date.setDate(date.getDate() + amount);
+            selectedPlannerDate = localDateKey(date);
+            renderPlanner();
+        }
+
+        function goToPlannerToday() {
+            selectedPlannerDate = localDateKey();
+            renderPlanner();
+        }
+
+        renderPlanner();
+
+        /* ==========================================================================
+           8. GEMINI AI ASSISTANT
            ========================================================================== */
         const GEMINI_WORKER_URL = 'https://santi-gemini-api.fokuz.workers.dev/api/chat';
         const aiConversation = [];
@@ -2627,6 +3198,7 @@
 
             isAiRequestPending = true;
             sendButton.disabled = true;
+            sendButton.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>';
             status.textContent = '';
             status.setAttribute('role', 'status');
             const userMessage = appendChatMsg(text, 'user');
@@ -2681,6 +3253,7 @@
                 clearTimeout(timeout);
                 isAiRequestPending = false;
                 sendButton.disabled = false;
+                sendButton.innerHTML = '<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>';
             }
         }
 
@@ -2688,10 +3261,32 @@
             const box = document.getElementById('aiChatBox');
             const div = document.createElement('div');
             div.className = `chat-msg ${sender}`;
-            div.textContent = text;
+            const avatar = document.createElement('span');
+            avatar.className = 'chat-avatar';
+            avatar.setAttribute('aria-hidden', 'true');
+            avatar.innerHTML = `<i class="fa-solid ${sender === 'user' ? 'fa-user' : 'fa-wand-magic-sparkles'}"></i>`;
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble';
+            const copy = document.createElement('span');
+            copy.className = 'chat-copy';
+            copy.textContent = text;
+            const time = document.createElement('time');
+            time.textContent = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+            bubble.append(copy, time);
+            div.append(avatar, bubble);
             box.appendChild(div);
             box.scrollTop = box.scrollHeight;
             return div;
+        }
+
+        function clearAiChat() {
+            if (isAiRequestPending) return;
+            aiConversation.length = 0;
+            const box = document.getElementById('aiChatBox');
+            box.innerHTML = '';
+            appendChatMsg('¡Hola! Soy Fokuz AI. Puedo ayudarte a organizar tus clases, preparar un plan de estudio o resolver tus dudas. ¿Qué hacemos hoy?', 'bot');
+            document.getElementById('aiRequestStatus').textContent = '';
+            document.getElementById('aiInput').focus();
         }
 
         function usePrompt(promptText) {
