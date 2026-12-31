@@ -2270,6 +2270,15 @@
         .appearance-panel .appearance-modes { max-width: 265px; background: rgba(0,0,0,.2); }
         .appearance-panel .appearance-mode { min-height: 36px; border-color: transparent; color: #a6a2b1; font-size: 10px; }.appearance-panel .appearance-mode[aria-pressed="true"] { border-color: rgba(255,255,255,.12); background: linear-gradient(135deg,color-mix(in srgb,var(--primary) 35%,#282630),rgba(255,255,255,.06)); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08); }
         .appearance-custom-section .appearance-section-heading { align-items: flex-start; flex-direction: column; gap: 0; margin-bottom: 10px; }.appearance-panel .background-picker-row { max-width: 265px; }.appearance-panel .background-picker-hint { color: #aaa6b3; font-size: 10px; }
+        .background-swatches { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: center; gap: 7px; width: min(100%,165px); }
+        .background-swatch { display: grid; place-items: center; width: 100%; min-width: 0; aspect-ratio: 1; padding: 0; border: 2px solid transparent; border-radius: 50%; color: #14141a; cursor: pointer; transition: transform 220ms cubic-bezier(.2,.8,.2,1),box-shadow 220ms ease,border-color 220ms ease; }
+        .background-swatch:hover { transform: translateY(-3px) scale(1.08); }
+        .background-swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px color-mix(in srgb,var(--primary) 50%,transparent),0 5px 14px rgba(0,0,0,.2); transform: scale(1.08); }
+        .background-swatch i { opacity: 0; font-size: 10px; transition: opacity 160ms ease; }.background-swatch[aria-pressed="true"] i { opacity: 1; }
+        .swatch-purple { background: linear-gradient(145deg,#c4a7ff,#8050e8); }.swatch-sky { background: linear-gradient(145deg,#a5e3ff,#38aef2); }.swatch-green { background: linear-gradient(145deg,#a4f3d0,#32bc88); }.swatch-pink { background: linear-gradient(145deg,#ffc1df,#ec5eaa); }.swatch-amber { background: linear-gradient(145deg,#ffe59a,#edae23); }
+        html[data-mode="light"] .background-swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px color-mix(in srgb,var(--primary) 48%,transparent),0 4px 12px rgba(38,34,53,.18); }
+        html[data-mode="light"] .appearance-custom-section .background-picker-hint { color: #777482; }
+        @media (max-width:520px) { .background-swatches { gap: 4px; width: min(100%,140px); } }
         .appearance-panel-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px 18px; border-top: 1px solid rgba(255,255,255,.07); }
         .appearance-panel-footer > span { color: #858291; font-size: 9px; }.appearance-panel-footer > span i { margin-right: 5px; color: #56d69b; }
         .appearance-done { display: flex; align-items: center; gap: 10px; padding: 10px 15px; border: 1px solid color-mix(in srgb,var(--primary-light) 25%,transparent); border-radius: 11px; background: linear-gradient(120deg,var(--primary),color-mix(in srgb,var(--primary) 48%,#4346d8)); color: #fff; cursor: pointer; font: inherit; font-size: 11px; font-weight: 750; box-shadow: 0 6px 20px var(--primary-glow); transition: transform 200ms ease,box-shadow 220ms ease; }.appearance-done:hover { transform: translateY(-2px); box-shadow: 0 10px 27px var(--primary-glow); }
@@ -2405,6 +2414,24 @@
             .palette-choice:hover, .preferences-launcher:hover, .install-app-button:hover { transform: none; }
             .section-view.active.view-entering { animation: none !important; }
         }
+
+        /* Fondo aurora ligero: el color elegido tiñe el ambiente sin imágenes pesadas. */
+        body {
+            background:
+                radial-gradient(ellipse 58% 44% at 77% 1%, color-mix(in srgb,var(--user-background,#8b5cf6) 19%,transparent),transparent 100%),
+                radial-gradient(ellipse 47% 48% at 2% 94%, color-mix(in srgb,var(--user-background,#8b5cf6) 12%,transparent),transparent 100%),
+                radial-gradient(ellipse 46% 38% at 55% 48%,rgba(39,73,114,.08),transparent 100%),
+                linear-gradient(135deg,#090a0e,#0c0e15 56%,#090a0e);
+            transition: color 220ms ease;
+        }
+        html[data-mode="light"] body {
+            background:
+                radial-gradient(ellipse 58% 44% at 77% 1%,color-mix(in srgb,var(--user-background,#8b5cf6) 20%,transparent),transparent 100%),
+                radial-gradient(ellipse 47% 48% at 2% 94%,color-mix(in srgb,var(--user-background,#8b5cf6) 13%,transparent),transparent 100%),
+                radial-gradient(ellipse 46% 38% at 55% 48%,rgba(105,159,210,.09),transparent 100%),
+                linear-gradient(135deg,#f6f6fb,#f0eff8 56%,#f6f6fb);
+        }
+        .appearance-preview { background: radial-gradient(ellipse at 55% 50%,color-mix(in srgb,var(--primary) 15%,transparent),transparent 100%),rgba(255,255,255,.018); }
     
     </style>
 </head>
@@ -2872,8 +2899,14 @@
                                 <button class="appearance-mode" id="lightModeButton" type="button" onclick="setAppearanceMode('light')" aria-pressed="false"><i class="fa-solid fa-sun"></i> Claro</button>
                             </div>
                         </div>
-                        <div class="appearance-custom-section"><label class="appearance-section-heading" for="backgroundColorPicker"><span>03 / TU TOQUE</span><strong>Fondo a medida</strong></label>
-                            <div class="background-picker-row"><input class="background-picker" id="backgroundColorPicker" type="color" value="#8b5cf6" aria-label="Elegir color del fondo" onchange="setBackgroundColor(this.value)"><span class="background-picker-hint">Prueba cualquier color</span><button class="background-reset" type="button" onclick="resetBackgroundColor()" title="Restablecer fondo" aria-label="Restablecer fondo"><i class="fa-solid fa-rotate-left"></i></button></div>
+                        <div class="appearance-custom-section"><div class="appearance-section-heading"><span>03 / TU TOQUE</span><strong>Color de fondo</strong></div>
+                            <div class="background-swatches" role="group" aria-label="Elige un color fijo para el fondo">
+                                <button class="background-swatch swatch-purple" type="button" data-background-color="#8b5cf6" onclick="setBackgroundColor('#8b5cf6')" aria-label="Fondo morado" title="Morado" aria-pressed="true"><i class="fa-solid fa-check"></i></button>
+                                <button class="background-swatch swatch-sky" type="button" data-background-color="#38bdf8" onclick="setBackgroundColor('#38bdf8')" aria-label="Fondo azul cielo" title="Azul cielo" aria-pressed="false"><i class="fa-solid fa-check"></i></button>
+                                <button class="background-swatch swatch-green" type="button" data-background-color="#34d399" onclick="setBackgroundColor('#34d399')" aria-label="Fondo verde" title="Verde" aria-pressed="false"><i class="fa-solid fa-check"></i></button>
+                                <button class="background-swatch swatch-pink" type="button" data-background-color="#f472b6" onclick="setBackgroundColor('#f472b6')" aria-label="Fondo rosa" title="Rosa" aria-pressed="false"><i class="fa-solid fa-check"></i></button>
+                                <button class="background-swatch swatch-amber" type="button" data-background-color="#fbbf24" onclick="setBackgroundColor('#fbbf24')" aria-label="Fondo ámbar" title="Ámbar" aria-pressed="false"><i class="fa-solid fa-check"></i></button>
+                            </div><span class="background-picker-hint">Cinco tonos suaves para crear tu propio ambiente.</span>
                         </div>
                     </div>
                 </div>
@@ -3075,12 +3108,16 @@
         }
 
         function setBackgroundColor(color) {
-            if (!/^#[\da-f]{6}$/i.test(color)) return;
-            document.documentElement.style.setProperty('--user-background', color);
-            document.getElementById('backgroundColorPicker').value = color;
+            const fixedBackgrounds = ['#8b5cf6', '#38bdf8', '#34d399', '#f472b6', '#fbbf24'];
+            const normalizedColor = color.toLowerCase();
+            if (!fixedBackgrounds.includes(normalizedColor)) return;
+            document.documentElement.style.setProperty('--user-background', normalizedColor);
+            document.querySelectorAll('[data-background-color]').forEach(swatch => {
+                swatch.setAttribute('aria-pressed', String(swatch.dataset.backgroundColor === normalizedColor));
+            });
             const browserThemeColor = document.querySelector('meta[name="theme-color"]');
-            if (browserThemeColor) browserThemeColor.content = color;
-            localStorage.setItem('fokuz_background_color', color);
+            if (browserThemeColor) browserThemeColor.content = normalizedColor;
+            localStorage.setItem('fokuz_background_color', normalizedColor);
         }
 
         function resetBackgroundColor() {
@@ -3091,7 +3128,8 @@
         const savedTheme = localStorage.getItem('santi_theme_pro') || 'purple';
         setTheme(savedTheme);
         setAppearanceMode(localStorage.getItem('fokuz_appearance_mode') || 'dark');
-        setBackgroundColor(localStorage.getItem('fokuz_background_color') || '#8b5cf6');
+        const savedBackground = localStorage.getItem('fokuz_background_color');
+        setBackgroundColor(['#8b5cf6', '#38bdf8', '#34d399', '#f472b6', '#fbbf24'].includes(savedBackground) ? savedBackground : '#8b5cf6');
 
         /* ==========================================================================
            3. LIVE CLOCK & DASHBOARD METRICS
