@@ -2611,6 +2611,25 @@
         .collapse-toggle { display: none !important; }
         .sidebar.collapsed .brand-logo { transform: scale(.96); }
         .sidebar.collapsed .brand-logo:hover { transform: scale(1.05); }
+        @media (max-width:768px) {
+            #view-ai { min-height: 0; }
+            .ai-assistant-card { min-height: calc(100dvh - 190px); }
+            .ai-chat-intro { min-height: 130px; margin-top: 20px; }
+            .ai-chat-box { max-height: min(44vh,380px); padding-right: 4px; padding-left: 4px; }
+            .ai-composer { width: calc(100% - 30px); }
+        }
+        @media (max-width:520px) {
+            .ai-chat-header { min-height: 60px; }
+            .ai-chat-intro { min-height: 115px; gap: 10px; padding-right: 4px; padding-left: 4px; }
+            .ai-intro-mark { width: 40px; height: 40px; }
+            .ai-chat-intro strong { font-size: 20px; }
+            .ai-chat-intro p { font-size: 10px; }
+            .chat-msg { max-width: 100%; }
+            .appearance-modal { padding: 10px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .appearance-panel, .appearance-modal, .appearance-modal.is-closing .appearance-panel { animation: none !important; }
+        }
     
     </style>
 </head>
