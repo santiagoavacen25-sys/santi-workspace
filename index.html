@@ -2596,6 +2596,21 @@
         @keyframes appearancePanelFast { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
         @keyframes appearancePanelFastOut { to { opacity: 0; transform: translateY(5px) scale(.99); } }
 
+        /* El logotipo es ahora el botón de menú; sin chevrón extra. */
+        .brand-logo {
+            display: grid;
+            place-items: center;
+            flex: 0 0 42px;
+            padding: 0;
+            color: inherit;
+            cursor: pointer;
+            appearance: none;
+        }
+        .brand-logo:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 4px; }
+        .brand-logo img { pointer-events: none; }
+        .collapse-toggle { display: none !important; }
+        .sidebar.collapsed .brand-logo { transform: scale(.96); }
+        .sidebar.collapsed .brand-logo:hover { transform: scale(1.05); }
     
     </style>
 </head>
@@ -2611,11 +2626,8 @@
         <aside class="sidebar" id="sidebar">
             <div>
                 <div class="brand">
-                    <div class="brand-logo" onclick="toggleSidebar()" title="Abrir / Cerrar menú" style="cursor: pointer;"><img src="./icons/icon-192.png" alt="Logo de Fokuz"></div>
+                    <button class="brand-logo" id="sidebarLogoToggle" type="button" onclick="toggleSidebar()" title="Contraer menú" aria-label="Contraer menú" aria-controls="sidebar" aria-expanded="true"><img src="./icons/icon-192.png" alt="Logo de Fokuz"></button>
                     <span class="brand-text">Fokuz</span>
-                    <button class="collapse-toggle" onclick="toggleSidebar()" title="Colapsar menú" aria-label="Colapsar menú" aria-controls="sidebar" aria-expanded="true">
-                        <i class="fa-solid fa-angles-left" id="collapseIcon"></i>
-                    </button>
                 </div>
 
                 <div class="nav-section-label"><span class="nav-section-mark"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="brand-text">TU ESTUDIO</span><span class="nav-section-line"></span></div>
@@ -3210,22 +3222,17 @@
 
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
-            const icon = document.getElementById('collapseIcon');
+            if (window.matchMedia('(max-width: 768px)').matches) return;
             sidebar.classList.toggle('collapsed');
             sidebar.classList.remove('sidebar-animating');
             void sidebar.offsetWidth;
             sidebar.classList.add('sidebar-animating');
             window.setTimeout(() => sidebar.classList.remove('sidebar-animating'), 520);
             const isExpanded = !sidebar.classList.contains('collapsed');
-            document.querySelector('.collapse-toggle').setAttribute('aria-expanded', String(isExpanded));
-            document.querySelector('.collapse-toggle').title = isExpanded ? 'Colapsar menú' : 'Expandir menú';
-            document.querySelector('.collapse-toggle').setAttribute('aria-label', isExpanded ? 'Colapsar menú' : 'Expandir menú');
-            
-            if (sidebar.classList.contains('collapsed')) {
-                icon.className = "fa-solid fa-angles-right";
-            } else {
-                icon.className = "fa-solid fa-angles-left";
-            }
+            const logoToggle = document.getElementById('sidebarLogoToggle');
+            logoToggle.setAttribute('aria-expanded', String(isExpanded));
+            logoToggle.setAttribute('aria-label', isExpanded ? 'Contraer menú' : 'Expandir menú');
+            logoToggle.title = isExpanded ? 'Contraer menú' : 'Expandir menú';
         }
 
         function setTheme(themeName, el) {
