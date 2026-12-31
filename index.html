@@ -2586,6 +2586,16 @@
                 linear-gradient(135deg,#fbfaff,#f3f2fa 60%,#f8f8fc);
         }
 
+        /* Personalización sin blur ni órbitas animadas: se abre rápido hasta en equipos modestos. */
+        .appearance-modal { background: rgba(6,7,12,.62); backdrop-filter: none; animation-duration: 160ms; }
+        .appearance-modal.is-closing { animation-duration: 130ms; }
+        .appearance-panel { animation: appearancePanelFast 210ms cubic-bezier(.2,.8,.2,1) both; box-shadow: 0 24px 70px rgba(0,0,0,.44),0 0 42px color-mix(in srgb,var(--primary) 12%,transparent); }
+        .appearance-modal.is-closing .appearance-panel { animation: appearancePanelFastOut 140ms ease-in both; }
+        .appearance-panel-copy, .appearance-panel-options { animation: none; }
+        .preview-window, .preview-orbit { animation: none; }
+        @keyframes appearancePanelFast { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes appearancePanelFastOut { to { opacity: 0; transform: translateY(5px) scale(.99); } }
+
     
     </style>
 </head>
