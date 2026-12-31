@@ -2344,6 +2344,9 @@
         html[data-mode="light"] .prompt-chip { color: #4d4a58; border-color: rgba(40,36,54,.12); background: rgba(255,255,255,.85); }
         html[data-mode="light"] .ai-composer { background: rgba(255,255,255,.94); border-color: rgba(40,36,54,.15); box-shadow: 0 7px 20px rgba(40,36,54,.07); }
 
+        .install-app-button[hidden] { display: none !important; }
+        .install-app-button { order: 1; }
+        html[data-mode="light"] .preferences-launcher:hover, html[data-mode="light"] .install-app-button:hover { background: rgba(40,36,54,.045); }
         .section-view.active.view-entering { animation: viewIncoming 560ms cubic-bezier(.16,1,.3,1) both; }
         @keyframes viewIncoming { from { opacity: 0; filter: blur(8px); transform: translateX(calc(var(--view-motion, 1) * 22px)) scale(.975); } 68% { opacity: 1; filter: blur(0); transform: translateX(calc(var(--view-motion, 1) * -2px)) scale(1.006); } to { opacity: 1; transform: translateX(0) scale(1); } }
         @media (max-width: 768px) {
@@ -4072,6 +4075,7 @@
         const installAppButton = document.getElementById('installAppButton');
         const installHelpModal = document.getElementById('installHelpModal');
         const installModalCloseButton = installHelpModal.querySelector('.install-modal-close');
+        let installReturnFocus = null;
 
         function isIosDevice() {
             return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
@@ -4084,6 +4088,7 @@
 
         function openInstallHelp() {
             const isIos = isIosDevice();
+            installReturnFocus = document.activeElement;
             document.getElementById('installIosInstructions').hidden = !isIos;
             document.getElementById('installOtherInstructions').hidden = isIos;
             installHelpModal.hidden = false;
@@ -4092,7 +4097,12 @@
 
         function closeInstallHelp() {
             installHelpModal.hidden = true;
-            installAppButton.focus();
+            if (installReturnFocus?.isConnected && !installAppButton.hidden) installReturnFocus.focus();
+        }
+
+        function hideInstallButton() {
+            installAppButton.hidden = true;
+            try { sessionStorage.setItem('fokuz_app_installed', 'true'); } catch (error) { /* El modo standalone mantiene el estado si el almacenamiento no está disponible. */ }
         }
 
         window.addEventListener('beforeinstallprompt', event => {
@@ -4102,7 +4112,7 @@
 
         window.addEventListener('appinstalled', () => {
             deferredInstallPrompt = null;
-            installAppButton.hidden = true;
+            hideInstallButton();
         });
 
         async function installApp() {
@@ -4125,7 +4135,7 @@
             }
 
             if (isAppStandalone()) {
-                installAppButton.hidden = true;
+                hideInstallButton();
                 return;
             }
 
@@ -4140,7 +4150,15 @@
             });
         }
 
-        if (isAppStandalone()) installAppButton.hidden = true;
+        try {
+            if (isAppStandalone() || sessionStorage.getItem('fokuz_app_installed') === 'true') hideInstallButton();
+        } catch (error) {
+            if (isAppStandalone()) hideInstallButton();
+        }
+
+        window.matchMedia('(display-mode: standalone)').addEventListener?.('change', event => {
+            if (event.matches) hideInstallButton();
+        });
 
         installHelpModal.addEventListener('keydown', event => {
             if (event.key === 'Escape') {
