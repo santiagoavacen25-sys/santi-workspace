@@ -2464,6 +2464,15 @@
         html[data-mode="light"] .chat-msg.user .chat-bubble::before { background: #d9fdd3; }
         html[data-mode="light"] .ai-chat-box::-webkit-scrollbar-thumb { background: rgba(40,36,54,.16); }
 
+        /* El avatar acompaña la punta superior de cada respuesta del asistente. */
+        .chat-msg.bot { align-items: flex-start; }
+        .chat-msg.bot .chat-avatar { align-self: flex-start; margin-top: 0; border-color: color-mix(in srgb,var(--primary) 42%,transparent); background: color-mix(in srgb,var(--primary) 19%,#171820); box-shadow: 0 3px 12px color-mix(in srgb,var(--primary) 18%,transparent); }
+        .chat-msg.bot .chat-bubble { color: #f4f2f8; border-color: color-mix(in srgb,var(--primary) 27%,rgba(255,255,255,.06)); background: color-mix(in srgb,var(--primary) 21%,#202c32); }
+        .chat-msg.bot .chat-bubble::before { background: color-mix(in srgb,var(--primary) 21%,#202c32); }
+        html[data-mode="light"] .chat-msg.bot .chat-avatar { border-color: color-mix(in srgb,var(--primary) 34%,white); background: color-mix(in srgb,var(--primary) 15%,white); box-shadow: 0 3px 11px color-mix(in srgb,var(--primary) 18%,transparent); }
+        html[data-mode="light"] .chat-msg.bot .chat-bubble { color: #292735; border-color: color-mix(in srgb,var(--primary) 25%,rgba(40,36,54,.08)); background: color-mix(in srgb,var(--primary) 10%,white); }
+        html[data-mode="light"] .chat-msg.bot .chat-bubble::before { background: color-mix(in srgb,var(--primary) 10%,white); }
+
         /* Evitar filtros y animaciones dobles en cada panel al cambiar de sección. */
         .section-view.active > .view-header, .section-view.active > .metrics-grid, .section-view.active > .dashboard-grid,
         .section-view.active > .dashboard-shortcuts, .section-view.active > .planner-layout, .section-view.active > .task-dashboard-stats,
