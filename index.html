@@ -2287,7 +2287,7 @@
         .background-swatch:hover { transform: translateY(-3px) scale(1.08); }
         .background-swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px color-mix(in srgb,var(--primary) 50%,transparent),0 5px 14px rgba(0,0,0,.2); transform: scale(1.08); }
         .background-swatch i { opacity: 0; font-size: 10px; transition: opacity 160ms ease; }.background-swatch[aria-pressed="true"] i { opacity: 1; }
-        .swatch-purple { background: linear-gradient(145deg,#c4a7ff,#8050e8); }.swatch-sky { background: linear-gradient(145deg,#a5e3ff,#38aef2); }.swatch-green { background: linear-gradient(145deg,#a4f3d0,#32bc88); }.swatch-pink { background: linear-gradient(145deg,#ffc1df,#ec5eaa); }.swatch-amber { background: linear-gradient(145deg,#ffe59a,#edae23); }
+        .swatch-purple { background: linear-gradient(145deg,#c4a7ff,#8050e8); }.swatch-sky { background: linear-gradient(145deg,#a5e3ff,#38aef2); }.swatch-green { background: linear-gradient(145deg,#bbf7d0,#4ade80); }.swatch-pink { background: linear-gradient(145deg,#ffc1df,#ec5eaa); }
         html[data-mode="light"] .background-swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px color-mix(in srgb,var(--primary) 48%,transparent),0 4px 12px rgba(38,34,53,.18); }
         html[data-mode="light"] .appearance-custom-section .background-picker-hint { color: #777482; }
         @media (max-width:520px) { .background-swatches { gap: 4px; width: min(100%,140px); } }
@@ -2948,10 +2948,9 @@
                             <div class="background-swatches" role="group" aria-label="Elige un color fijo para el fondo">
                                 <button class="background-swatch swatch-purple" type="button" data-background-color="#8b5cf6" onclick="setBackgroundColor('#8b5cf6')" aria-label="Fondo morado" title="Morado" aria-pressed="true"><i class="fa-solid fa-check"></i></button>
                                 <button class="background-swatch swatch-sky" type="button" data-background-color="#38bdf8" onclick="setBackgroundColor('#38bdf8')" aria-label="Fondo azul cielo" title="Azul cielo" aria-pressed="false"><i class="fa-solid fa-check"></i></button>
-                                <button class="background-swatch swatch-green" type="button" data-background-color="#34d399" onclick="setBackgroundColor('#34d399')" aria-label="Fondo verde" title="Verde" aria-pressed="false"><i class="fa-solid fa-check"></i></button>
+                                <button class="background-swatch swatch-green" type="button" data-background-color="#86efac" onclick="setBackgroundColor('#86efac')" aria-label="Fondo verde claro" title="Verde claro" aria-pressed="false"><i class="fa-solid fa-check"></i></button>
                                 <button class="background-swatch swatch-pink" type="button" data-background-color="#f472b6" onclick="setBackgroundColor('#f472b6')" aria-label="Fondo rosa" title="Rosa" aria-pressed="false"><i class="fa-solid fa-check"></i></button>
-                                <button class="background-swatch swatch-amber" type="button" data-background-color="#fbbf24" onclick="setBackgroundColor('#fbbf24')" aria-label="Fondo ámbar" title="Ámbar" aria-pressed="false"><i class="fa-solid fa-check"></i></button>
-                            </div><span class="background-picker-hint">Cinco tonos suaves para crear tu propio ambiente.</span>
+                            </div><span class="background-picker-hint">Cuatro tonos suaves para crear tu propio ambiente.</span>
                         </div>
                     </div>
                 </div>
@@ -3178,7 +3177,7 @@
         }
 
         function setBackgroundColor(color) {
-            const fixedBackgrounds = ['#8b5cf6', '#38bdf8', '#34d399', '#f472b6', '#fbbf24'];
+            const fixedBackgrounds = ['#8b5cf6', '#38bdf8', '#f472b6', '#86efac'];
             const normalizedColor = color.toLowerCase();
             if (!fixedBackgrounds.includes(normalizedColor)) return;
             document.documentElement.style.setProperty('--user-background', normalizedColor);
@@ -3199,7 +3198,7 @@
         setTheme(savedTheme);
         setAppearanceMode(localStorage.getItem('fokuz_appearance_mode') || 'dark');
         const savedBackground = localStorage.getItem('fokuz_background_color');
-        setBackgroundColor(['#8b5cf6', '#38bdf8', '#34d399', '#f472b6', '#fbbf24'].includes(savedBackground) ? savedBackground : '#8b5cf6');
+        setBackgroundColor(['#8b5cf6', '#38bdf8', '#f472b6', '#86efac'].includes(savedBackground) ? savedBackground : '#8b5cf6');
 
         /* ==========================================================================
            3. LIVE CLOCK & DASHBOARD METRICS
