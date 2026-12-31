@@ -3232,6 +3232,7 @@
                 button.removeAttribute('aria-current');
             });
             nextView.classList.add('active', 'view-entering');
+            document.querySelector('.main-wrapper').scrollTop = 0;
             if (btnEl) {
                 btnEl.classList.add('active');
                 btnEl.setAttribute('aria-current', 'page');
