@@ -2372,8 +2372,8 @@
         .install-app-button[hidden] { display: none !important; }
         .install-app-button { order: 1; }
         html[data-mode="light"] .preferences-launcher:hover, html[data-mode="light"] .install-app-button:hover { background: rgba(40,36,54,.045); }
-        .section-view.active.view-entering { animation: viewIncoming 560ms cubic-bezier(.16,1,.3,1) both; }
-        @keyframes viewIncoming { from { opacity: 0; filter: blur(8px); transform: translateX(calc(var(--view-motion, 1) * 22px)) scale(.975); } 68% { opacity: 1; filter: blur(0); transform: translateX(calc(var(--view-motion, 1) * -2px)) scale(1.006); } to { opacity: 1; transform: translateX(0) scale(1); } }
+        .section-view.active.view-entering { animation: viewIncoming 190ms ease-out both; }
+        @keyframes viewIncoming { from { opacity: 0; } to { opacity: 1; } }
         @media (max-width: 768px) {
             .sidebar, .sidebar.collapsed { min-height: 0; }
             .app-container > aside.sidebar.collapsed { width: 100%; flex: 0 0 auto; }
@@ -2469,8 +2469,9 @@
         .section-view.active > .dashboard-shortcuts, .section-view.active > .planner-layout, .section-view.active > .task-dashboard-stats,
         .section-view.active > .task-manager-card, .section-view.active > .ai-assistant-card, .section-view.active > .pomodoro-container { animation: none; }
         .section-view.active { animation: none; }
-        .section-view.active.view-entering { animation: fokuzViewIn 360ms cubic-bezier(.2,.8,.2,1) both; }
-        @keyframes fokuzViewIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+        .section-view.active.view-entering { animation: fokuzViewIn 190ms ease-out both; }
+        .section-view.view-entering *, .section-view.view-entering *::before, .section-view.view-entering *::after { animation: none !important; }
+        @keyframes fokuzViewIn { from { opacity: .72; } to { opacity: 1; } }
         @media (max-width: 520px), (prefers-reduced-motion: reduce) {
             .ambient-glow { display: none; }
             .card-glass, .sidebar, .appearance-modal { backdrop-filter: none; }
@@ -3086,7 +3087,7 @@
                 btnEl.classList.add('active');
                 btnEl.setAttribute('aria-current', 'page');
             }
-            viewAnimationTimer = window.setTimeout(() => nextView.classList.remove('view-entering'), 680);
+            viewAnimationTimer = window.setTimeout(() => nextView.classList.remove('view-entering'), 220);
         }
 
         function toggleSidebar() {
