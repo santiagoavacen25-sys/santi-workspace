@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fokuz-pwa-v7';
+const CACHE_NAME = 'fokuz-pwa-v9';
 const APP_SHELL = [
   './',
   './index.html',
