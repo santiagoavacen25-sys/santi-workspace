@@ -2281,6 +2281,40 @@
         @keyframes previewFloat { 0%,100% { transform: rotateY(-13deg) rotateX(4deg) rotateZ(-3deg) translateY(0); } 50% { transform: rotateY(-9deg) rotateX(2deg) rotateZ(-1deg) translateY(-5px); } }
         @keyframes previewOrbit { to { rotate: 360deg; } }
 
+        /* Fokuz AI: conversación de estudio con el logo original. */
+        .ai-assistant-card { border-radius: 25px; background: radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--primary) 10%,transparent),transparent 33%),linear-gradient(145deg,rgba(22,23,32,.98),rgba(15,16,23,.97)); }
+        .ai-chat-header { min-height: 76px; padding: 16px 22px; background: rgba(255,255,255,.018); }
+        .ai-avatar { width: 45px; height: 45px; overflow: visible; border: 1px solid color-mix(in srgb,var(--primary-light) 28%,transparent); border-radius: 15px; background: color-mix(in srgb,var(--primary) 17%,#171820); box-shadow: 0 0 28px color-mix(in srgb,var(--primary) 18%,transparent),inset 0 1px rgba(255,255,255,.13); }
+        .ai-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+        .ai-avatar > span { right: -3px; bottom: -3px; border-color: #171820; }
+        .ai-chat-identity strong { font-size: 14px; letter-spacing: -.3px; }
+        .ai-chat-identity > span { font-size: 10px; }
+        .ai-model-chip { display: inline-flex; align-items: center; gap: 6px; margin-left: 7px; padding: 7px 9px; border: 1px solid color-mix(in srgb,var(--primary) 22%,transparent); border-radius: 999px; background: color-mix(in srgb,var(--primary) 8%,transparent); color: var(--primary-light); font-size: 9px; font-weight: 750; }
+        .ai-clear-button { min-height: 36px; padding: 8px 11px; border-radius: 10px; font-size: 10px; }
+        .ai-chat-intro { display: flex; align-items: center; gap: 13px; margin: 18px 22px 0; padding: 15px 17px; border: 1px solid color-mix(in srgb,var(--primary) 15%,var(--border)); border-radius: 16px; background: linear-gradient(110deg,color-mix(in srgb,var(--primary) 9%,transparent),rgba(255,255,255,.018)); animation: appearanceContentIn 500ms cubic-bezier(.16,1,.3,1) both; }
+        .ai-intro-mark { display: grid; place-items: center; width: 39px; height: 39px; flex: 0 0 auto; overflow: hidden; border: 1px solid rgba(255,255,255,.13); border-radius: 13px; background: rgba(255,255,255,.07); box-shadow: 0 5px 16px rgba(0,0,0,.18); }
+        .ai-intro-mark img { width: 100%; height: 100%; object-fit: cover; }
+        .ai-chat-intro > div { display: grid; gap: 3px; }.ai-chat-intro > div > span { color: var(--primary-light); font-size: 8px; font-weight: 800; letter-spacing: 1.15px; }.ai-chat-intro strong { color: var(--text-main); font-size: 13px; letter-spacing: -.3px; }.ai-chat-intro p { color: var(--text-muted); font-size: 10px; line-height: 1.5; }
+        .ai-chat-box { height: min(48vh,450px); min-height: 275px; padding: 23px 22px; background: radial-gradient(ellipse at 0% 80%,color-mix(in srgb,var(--primary) 4%,transparent),transparent 48%); }
+        .chat-msg { max-width: 82%; gap: 11px; margin-bottom: 14px; }
+        .chat-avatar { width: 32px; height: 32px; overflow: hidden; border: 1px solid color-mix(in srgb,var(--primary-light) 25%,transparent); border-radius: 11px; background: color-mix(in srgb,var(--primary) 12%,#171820); box-shadow: 0 5px 13px rgba(0,0,0,.13); }
+        .chat-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .chat-msg.user .chat-avatar { display: grid; place-items: center; }
+        .chat-bubble { gap: 10px; max-width: 100%; padding: 13px 16px; border-color: rgba(255,255,255,.085); border-radius: 17px 17px 17px 5px; background: linear-gradient(145deg,rgba(34,35,46,.92),rgba(25,26,35,.92)); box-shadow: 0 7px 20px rgba(0,0,0,.1),inset 0 1px rgba(255,255,255,.035); }
+        .chat-msg.user .chat-bubble { border-color: color-mix(in srgb,var(--primary-light) 24%,transparent); border-radius: 17px 17px 5px 17px; background: linear-gradient(135deg,color-mix(in srgb,var(--primary) 90%,#292344),color-mix(in srgb,var(--primary) 58%,#34365e)); box-shadow: 0 8px 23px color-mix(in srgb,var(--primary) 15%,transparent),inset 0 1px rgba(255,255,255,.2); }
+        .chat-bubble time { align-self: flex-end; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.055); }
+        .ai-prompt-heading { margin: 0 22px 9px; font-size: 8px; letter-spacing: 1.25px; }
+        .ai-prompts { margin: 0 22px 15px; gap: 8px; }
+        .prompt-chip { padding: 9px 12px; border: 1px solid rgba(255,255,255,.085); border-radius: 999px; background: rgba(255,255,255,.035); color: #c4c0cc; font-size: 10px; }
+        .prompt-chip:hover { transform: translateY(-2px); border-color: color-mix(in srgb,var(--primary) 42%,transparent); background: color-mix(in srgb,var(--primary) 9%,rgba(255,255,255,.04)); color: var(--text-main); }
+        .ai-composer { align-items: center; min-height: 58px; margin: 0 22px; padding: 7px 8px 7px 15px; border-color: rgba(255,255,255,.12); border-radius: 17px; background: rgba(8,9,14,.62); box-shadow: 0 9px 24px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.025); }
+        .ai-composer:focus-within { border-color: color-mix(in srgb,var(--primary) 60%,#777); box-shadow: 0 0 0 4px color-mix(in srgb,var(--primary) 12%,transparent),0 10px 28px rgba(0,0,0,.17); }
+        .ai-composer .task-input { padding: 10px 4px; font-size: 12px; }
+        .ai-composer .btn-saas { width: 42px; min-width: 42px; min-height: 42px; border-radius: 14px; }
+        .ai-request-status { display: block; min-height: 16px; font-size: 10px; }
+        .ai-disclaimer { padding-bottom: 17px; font-size: 9px; }
+        .chat-msg.ai-response .chat-bubble { box-shadow: 0 12px 30px rgba(0,0,0,.17),0 0 26px color-mix(in srgb,var(--primary) 6%,transparent),inset 0 1px rgba(255,255,255,.06); }
+
         html[data-mode="light"] .appearance-panel { background: radial-gradient(ellipse at 80% 0%,color-mix(in srgb,var(--primary) 12%,transparent),transparent 38%),linear-gradient(145deg,#fff,#f1f0f6 68%); color: #272530; border-color: rgba(40,36,54,.12); box-shadow: 0 42px 130px rgba(30,28,40,.24),0 0 65px color-mix(in srgb,var(--primary) 13%,transparent); }
         html[data-mode="light"] .appearance-panel-header, html[data-mode="light"] .appearance-panel-footer, html[data-mode="light"] .appearance-panel-bottom { border-color: rgba(40,36,54,.1); }
         html[data-mode="light"] .appearance-panel-brand small, html[data-mode="light"] .appearance-panel-copy p, html[data-mode="light"] .appearance-panel-footer > span, html[data-mode="light"] .appearance-custom-section .background-picker-hint { color: #777482; }
@@ -2300,6 +2334,16 @@
         html[data-mode="light"] .appearance-panel .appearance-mode[aria-pressed="true"] { color: #272530; background: color-mix(in srgb,var(--primary) 13%,white); border-color: color-mix(in srgb,var(--primary) 24%,white); }
         html[data-mode="light"] .appearance-close { color: #5c5967; border-color: rgba(40,36,54,.12); background: rgba(40,36,54,.035); }
         html[data-mode="light"] .appearance-close:hover { color: #272530; background: rgba(40,36,54,.08); }
+        html[data-mode="light"] .ai-assistant-card { background: radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--primary) 8%,transparent),transparent 33%),linear-gradient(145deg,#fff,#f7f6fb); }
+        html[data-mode="light"] .ai-chat-header { background: rgba(255,255,255,.66); }
+        html[data-mode="light"] .ai-chat-intro { border-color: color-mix(in srgb,var(--primary) 15%,rgba(40,36,54,.09)); background: linear-gradient(110deg,color-mix(in srgb,var(--primary) 8%,white),rgba(255,255,255,.75)); }
+        html[data-mode="light"] .ai-chat-intro strong { color: #292735; }
+        html[data-mode="light"] .ai-chat-box { background: radial-gradient(ellipse at 0% 80%,color-mix(in srgb,var(--primary) 4%,transparent),transparent 48%); }
+        html[data-mode="light"] .chat-avatar { border-color: color-mix(in srgb,var(--primary) 22%,white); background: white; }
+        html[data-mode="light"] .chat-bubble { background: linear-gradient(145deg,#fff,#f6f5fa); border-color: rgba(40,36,54,.1); box-shadow: 0 7px 19px rgba(40,36,54,.06); }
+        html[data-mode="light"] .prompt-chip { color: #4d4a58; border-color: rgba(40,36,54,.12); background: rgba(255,255,255,.85); }
+        html[data-mode="light"] .ai-composer { background: rgba(255,255,255,.94); border-color: rgba(40,36,54,.15); box-shadow: 0 7px 20px rgba(40,36,54,.07); }
+
         .section-view.active.view-entering { animation: viewIncoming 560ms cubic-bezier(.16,1,.3,1) both; }
         @keyframes viewIncoming { from { opacity: 0; filter: blur(8px); transform: translateX(calc(var(--view-motion, 1) * 22px)) scale(.975); } 68% { opacity: 1; filter: blur(0); transform: translateX(calc(var(--view-motion, 1) * -2px)) scale(1.006); } to { opacity: 1; transform: translateX(0) scale(1); } }
         @media (max-width: 768px) {
@@ -2322,6 +2366,14 @@
             .appearance-panel-copy h2 { font-size: clamp(29px,6vw,43px); }
             .appearance-panel-copy p { max-width: 270px; font-size: 11px; }
             .appearance-panel-options { margin-top: 24px; }
+            .ai-chat-header { padding: 14px 16px; }
+            .ai-chat-intro { margin: 14px 15px 0; padding: 12px; }
+            .ai-chat-box { padding: 19px 15px; }
+            .ai-prompts { margin-right: 15px; margin-left: 15px; }
+            .ai-prompt-heading { margin-right: 15px; margin-left: 15px; }
+            .ai-composer { margin-right: 15px; margin-left: 15px; }
+            .ai-request-status { margin-right: 15px; margin-left: 15px; }
+        }
         @media (max-width: 520px) {
             .sidebar-footer { justify-content: center; }
             .preferences-launcher, .install-app-button { flex: 1; justify-content: center; }
@@ -2339,6 +2391,12 @@
             .appearance-panel-footer { padding: 12px 16px 14px; }
             .appearance-panel-footer > span { max-width: 55%; font-size: 8px; line-height: 1.5; }
             .appearance-done { padding: 9px 12px; }
+            .ai-model-chip { display: none; }
+            .ai-chat-identity strong { font-size: 12px; }
+            .ai-chat-intro p { font-size: 9px; }
+            .chat-msg { max-width: 96%; }
+            .chat-bubble { padding: 11px 13px; font-size: 12px; }
+        }
         @media (prefers-reduced-motion: reduce) {
             .appearance-modal, .appearance-panel, .appearance-panel-copy, .appearance-panel-options, .preview-window, .preview-orbit, .ai-chat-intro, .sidebar-animating .nav-item { animation: none !important; }
             .palette-choice:hover, .preferences-launcher:hover, .install-app-button:hover { transform: none; }
@@ -2749,12 +2807,14 @@
 
                 <div class="card-glass ai-assistant-card">
                     <div class="ai-chat-header">
-                        <div class="ai-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i><span></span></div>
-                        <div class="ai-chat-identity"><strong>Fokuz AI</strong><span><i class="fa-solid fa-circle"></i> Lista para ayudarte</span></div>
-                        <button class="ai-clear-button" type="button" onclick="clearAiChat()" title="Limpiar conversación"><i class="fa-solid fa-rotate-left"></i><span>Nuevo chat</span></button>
+                        <div class="ai-avatar"><img src="./icons/icon-192.png" alt="Logo de Fokuz"><span></span></div>
+                        <div class="ai-chat-identity"><strong>Fokuz AI</strong><span><i class="fa-solid fa-circle"></i> Tu asistente personal</span></div>
+                        <span class="ai-model-chip"><i class="fa-solid fa-sparkles"></i> Gemini</span>
+                        <button class="ai-clear-button" type="button" onclick="clearAiChat()" title="Limpiar conversación"><i class="fa-solid fa-plus"></i><span>Nuevo chat</span></button>
                     </div>
+                    <div class="ai-chat-intro"><span class="ai-intro-mark"><img src="./icons/icon-192.png" alt=""></span><div><span>UN ESPACIO PARA PENSAR</span><strong>¿Qué te gustaría resolver hoy?</strong><p>Organiza una idea, prepara tu estudio o empieza una conversación.</p></div></div>
                     <div class="ai-chat-box" id="aiChatBox" role="log" aria-live="polite" aria-label="Conversación con Fokuz AI">
-                        <div class="chat-msg bot"><span class="chat-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div class="chat-bubble"><span class="chat-copy">¡Hola! Soy Fokuz AI. Puedo ayudarte a organizar tus clases, preparar un plan de estudio o resolver tus dudas. ¿Qué hacemos hoy?</span><time>Ahora</time></div></div>
+                        <div class="chat-msg bot"><span class="chat-avatar"><img src="./icons/icon-192.png" alt=""></span><div class="chat-bubble"><span class="chat-copy">Hola, Santi. Soy tu copiloto en Fokuz. Cuéntame qué tienes en mente y lo resolvemos paso a paso.</span><time>Ahora</time></div></div>
                     </div>
                     <div class="ai-prompt-heading"><span>PARA EMPEZAR</span></div>
                     <div class="ai-prompts">
@@ -3923,7 +3983,10 @@
             const avatar = document.createElement('span');
             avatar.className = 'chat-avatar';
             avatar.setAttribute('aria-hidden', 'true');
-            avatar.innerHTML = `<i class="fa-solid ${sender === 'user' ? 'fa-user' : 'fa-wand-magic-sparkles'}"></i>`;
+            const isUserMessage = sender.split(' ').includes('user');
+            avatar.innerHTML = isUserMessage
+                ? '<i class="fa-solid fa-user"></i>'
+                : '<img src="./icons/icon-192.png" alt="" loading="lazy">';
             const bubble = document.createElement('div');
             bubble.className = 'chat-bubble';
             const copy = document.createElement('span');
@@ -3981,7 +4044,7 @@
             aiConversation.length = 0;
             const box = document.getElementById('aiChatBox');
             box.innerHTML = '';
-            appendChatMsg('¡Hola! Soy Fokuz AI. Puedo ayudarte a organizar tus clases, preparar un plan de estudio o resolver tus dudas. ¿Qué hacemos hoy?', 'bot');
+            appendChatMsg('Hola, Santi. Soy tu copiloto en Fokuz. Cuéntame qué tienes en mente y lo resolvemos paso a paso.', 'bot');
             document.getElementById('aiRequestStatus').textContent = '';
             document.getElementById('aiInput').focus();
         }
