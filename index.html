@@ -2864,6 +2864,40 @@
         #view-ai .chat-msg .chat-bubble::before,
         #view-ai .chat-msg .chat-bubble::after { content: none !important; display: none !important; }
         #view-ai .chat-msg.bot .chat-bubble time { align-self: flex-start; padding-top: 0; border: 0; }
+        #view-ai .chat-msg.pending .chat-bubble { min-width: 82px; }
+        #view-ai .chat-msg.pending .chat-copy {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 18px;
+            font-size: 0;
+        }
+        #view-ai .chat-msg.pending .typing-indicator {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-width: 34px;
+            height: 18px;
+        }
+        #view-ai .chat-msg.pending .typing-indicator > span {
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            animation: aiTypingBounce 900ms ease-in-out infinite;
+        }
+        #view-ai .chat-msg.pending .typing-indicator > span:nth-child(2) { animation-delay: 120ms; }
+        #view-ai .chat-msg.pending .typing-indicator > span:nth-child(3) { animation-delay: 240ms; }
+        #view-ai .chat-msg.pending .chat-copy::after { content: none; display: none; }
+        @keyframes aiTypingBounce {
+            0%, 60%, 100% { opacity: .45; transform: translateY(0); }
+            30% { opacity: 1; transform: translateY(-4px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #view-ai .chat-msg.pending .typing-indicator > span { animation: none; opacity: .8; }
+        }
         #view-ai .chat-copy { display: block; white-space: normal; line-height: 1.7; }
         #view-ai .chat-copy p { margin: 0 0 10px; }
         #view-ai .chat-copy p:last-child { margin-bottom: 0; }
@@ -4646,7 +4680,18 @@
             bubble.className = 'chat-bubble';
             const copy = document.createElement('span');
             copy.className = 'chat-copy';
-            copy.textContent = text;
+            if (sender.split(' ').includes('pending')) {
+                div.setAttribute('aria-label', text || 'Gemini está pensando');
+                const indicator = document.createElement('span');
+                indicator.className = 'typing-indicator';
+                indicator.setAttribute('aria-hidden', 'true');
+                for (let dotIndex = 0; dotIndex < 3; dotIndex++) {
+                    indicator.appendChild(document.createElement('span'));
+                }
+                copy.appendChild(indicator);
+            } else {
+                copy.textContent = text;
+            }
             const time = document.createElement('time');
             time.textContent = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
             bubble.append(copy, time);
