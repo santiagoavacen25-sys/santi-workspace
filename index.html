@@ -62,11 +62,11 @@
             --primary-glow: rgba(16, 185, 129, 0.35);
             --gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
         }
-        [data-theme="sunset"] {
-            --primary: #f97316;
-            --primary-light: #fb923c;
-            --primary-glow: rgba(249, 115, 22, 0.35);
-            --gradient: linear-gradient(135deg, #fb923c 0%, #db2777 100%);
+        [data-theme="pink"] {
+            --primary: #e57399;
+            --primary-light: #ec407a;
+            --primary-glow: rgba(229, 115, 153, 0.3);
+            --gradient: linear-gradient(135deg, #ec407a 0%, #e57399 100%);
         }
 
         /* ==========================================================================
@@ -403,7 +403,7 @@
         .color-dot.purple { background: linear-gradient(135deg, #a855f7, #6366f1); }
         .color-dot.blue { background: linear-gradient(135deg, #38bdf8, #2563eb); }
         .color-dot.emerald { background: linear-gradient(135deg, #34d399, #059669); }
-        .color-dot.sunset { background: linear-gradient(135deg, #fb923c, #db2777); }
+        .color-dot.pink { background: linear-gradient(135deg, #ec407a, #e57399); }
 
         /* ==========================================================================
            4. MAIN CONTENT AREA & SECTIONS
@@ -2277,7 +2277,7 @@
         .palette-choice-art i { width: 25%; height: 24px; border: 1px solid rgba(255,255,255,.11); border-radius: 5px; background: rgba(255,255,255,.075); }.palette-choice-art i:first-child { width: 17%; background: color-mix(in srgb,var(--palette-a) 65%,transparent); }.palette-choice-art i:last-child { flex: 1; background: linear-gradient(135deg,color-mix(in srgb,var(--palette-a) 42%,transparent),rgba(255,255,255,.04)); }
         .palette-choice > span:nth-child(2) { display: inline-block; padding-left: 4px; font-size: 10px; font-weight: 700; }
         .palette-choice > b { float: right; width: 9px; height: 9px; margin: 2px 4px 0 0; border-radius: 50%; background: linear-gradient(135deg,var(--palette-a),var(--palette-b)); box-shadow: 0 0 10px color-mix(in srgb,var(--palette-a) 55%,transparent); }
-        .theme-purple { --palette-a:#a855f7; --palette-b:#6366f1; }.theme-blue { --palette-a:#38bdf8; --palette-b:#2563eb; }.theme-emerald { --palette-a:#34d399; --palette-b:#059669; }.theme-sunset { --palette-a:#fb923c; --palette-b:#db2777; }
+        .theme-purple { --palette-a:#a855f7; --palette-b:#6366f1; }.theme-blue { --palette-a:#38bdf8; --palette-b:#2563eb; }.theme-emerald { --palette-a:#34d399; --palette-b:#059669; }.theme-pink { --palette-a:#ec407a; --palette-b:#e57399; }
         .appearance-panel-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.07); }
         .appearance-panel .appearance-modes { max-width: 265px; background: rgba(0,0,0,.2); }
         .appearance-panel .appearance-mode { min-height: 36px; border-color: transparent; color: #a6a2b1; font-size: 10px; }.appearance-panel .appearance-mode[aria-pressed="true"] { border-color: rgba(255,255,255,.12); background: linear-gradient(135deg,color-mix(in srgb,var(--primary) 35%,#282630),rgba(255,255,255,.06)); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08); }
@@ -2709,6 +2709,62 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .appearance-panel, .appearance-modal, .appearance-modal.is-closing .appearance-panel { animation: none !important; }
+        }
+
+        /* Rosa pastel: superficies claras y contraste coherente en toda la aplicación. */
+        html[data-theme="pink"] {
+            color-scheme: light;
+            --bg-dark: #fff1f5;
+            --bg-sidebar: #fff8fa;
+            --card-bg: #ffffff;
+            --card-bg-hover: #ffe4ec;
+            --border: #f8c8d8;
+            --border-highlight: #edabc1;
+            --text-main: #3b1f2b;
+            --text-muted: #72515f;
+            --text-dim: #936f7f;
+        }
+        html[data-theme="pink"] body {
+            color: var(--text-main);
+            background: #fff1f5;
+        }
+        html[data-theme="pink"] .sidebar,
+        html[data-theme="pink"] .sidebar.collapsed {
+            color: var(--text-main);
+            background: #fff8fa;
+            border-color: var(--border);
+            box-shadow: 8px 0 30px rgba(111,44,72,.05);
+        }
+        html[data-theme="pink"] .card-glass,
+        html[data-theme="pink"] .task-composer,
+        html[data-theme="pink"] .task-stat,
+        html[data-theme="pink"] .task-item,
+        html[data-theme="pink"] .planner-upcoming-item {
+            color: var(--text-main);
+            border-color: var(--border);
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(111,44,72,.055);
+        }
+        html[data-theme="pink"] .task-input,
+        html[data-theme="pink"] .task-search,
+        html[data-theme="pink"] .ai-composer {
+            color-scheme: light;
+            color: var(--text-main);
+            border-color: var(--border);
+            background-color: #fff;
+        }
+        html[data-theme="pink"] .ai-chat-header { background: transparent; }
+        html[data-theme="pink"] .ai-chat-intro strong,
+        html[data-theme="pink"] .ai-chat-identity strong { color: var(--text-main); }
+        html[data-theme="pink"] .chat-msg.bot .chat-bubble {
+            color: var(--text-main);
+            border-color: var(--border);
+            background: #ffe4ec;
+        }
+        html[data-theme="pink"] .chat-msg.bot .chat-bubble::before { background: #ffe4ec; }
+        html[data-theme="pink"] .chat-msg.user .chat-bubble::before { background: #ec407a; }
+        html[data-theme="pink"] .palette-choice.theme-pink .palette-choice-art {
+            background: linear-gradient(120deg,#f8c8d8,#fff1f5 62%,#ec407a);
         }
     
     </style>
@@ -3165,7 +3221,7 @@
                         <button class="palette-choice theme-purple" type="button" data-theme-choice="purple" onclick="setTheme('purple', this)" aria-label="Amatista" aria-pressed="true"><span class="palette-choice-art"><i></i><i></i><i></i></span><span>Amatista</span><b></b></button>
                         <button class="palette-choice theme-blue" type="button" data-theme-choice="blue" onclick="setTheme('blue', this)" aria-label="Océano" aria-pressed="false"><span class="palette-choice-art"><i></i><i></i><i></i></span><span>Océano</span><b></b></button>
                         <button class="palette-choice theme-emerald" type="button" data-theme-choice="emerald" onclick="setTheme('emerald', this)" aria-label="Jardín" aria-pressed="false"><span class="palette-choice-art"><i></i><i></i><i></i></span><span>Jardín</span><b></b></button>
-                        <button class="palette-choice theme-sunset" type="button" data-theme-choice="sunset" onclick="setTheme('sunset', this)" aria-label="Atardecer" aria-pressed="false"><span class="palette-choice-art"><i></i><i></i><i></i></span><span>Atardecer</span><b></b></button>
+                        <button class="palette-choice theme-pink" type="button" data-theme-choice="pink" onclick="setTheme('pink', this)" aria-label="Rosa pastel" aria-pressed="false"><span class="palette-choice-art"><i></i><i></i><i></i></span><span>Rosa pastel</span><b></b></button>
                     </div>
                     <div class="appearance-panel-bottom">
                         <div class="appearance-mode-section"><div class="appearance-section-heading"><div><span>02 / LUMINOSIDAD</span><h3>Elige tu luz</h3></div></div>
@@ -3336,13 +3392,13 @@
         }
 
         function setTheme(themeName, el) {
-            if (!['purple', 'blue', 'emerald', 'sunset'].includes(themeName)) return;
+            if (!['purple', 'blue', 'emerald', 'pink'].includes(themeName)) return;
             document.documentElement.setAttribute('data-theme', themeName);
             document.querySelectorAll('[data-theme-choice]').forEach(choice => {
                 const active = choice.dataset.themeChoice === themeName;
                 choice.setAttribute('aria-pressed', String(active));
             });
-            const themeNames = { purple: 'Amatista', blue: 'Océano', emerald: 'Jardín', sunset: 'Atardecer' };
+            const themeNames = { purple: 'Amatista', blue: 'Océano', emerald: 'Jardín', pink: 'Rosa pastel' };
             document.getElementById('selectedThemeName').textContent = themeNames[themeName];
             localStorage.setItem('santi_theme_pro', themeName);
         }
@@ -3421,7 +3477,7 @@
 
         // Cargar preferencias de apariencia guardadas en este dispositivo.
         const savedTheme = localStorage.getItem('santi_theme_pro') || 'purple';
-        setTheme(savedTheme);
+        setTheme(savedTheme === 'sunset' ? 'pink' : savedTheme);
         setAppearanceMode(localStorage.getItem('fokuz_appearance_mode') || 'dark');
         const savedBackground = localStorage.getItem('fokuz_background_color');
         setBackgroundColor(['#8b5cf6', '#38bdf8', '#f472b6', '#86efac'].includes(savedBackground) ? savedBackground : '#8b5cf6');
