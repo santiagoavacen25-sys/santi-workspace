@@ -2850,18 +2850,19 @@
             box-shadow: 0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent),0 8px 28px rgba(0,0,0,.12);
         }
 
-        /* Respuestas de IA sin burbuja coloreada, borde ni triángulo. */
+        /* Respuestas de IA sobre una burbuja suave, con la superficie del tema actual. */
         #view-ai .chat-msg.bot .chat-bubble,
         #view-ai .chat-msg.bot.ai-response .chat-bubble {
-            padding: 0;
-            border: 0 !important;
-            border-radius: 0;
-            background: transparent !important;
-            box-shadow: none !important;
+            padding: 15px 18px 12px;
+            border: 1px solid var(--border) !important;
+            border-radius: 16px;
+            background: var(--card-bg) !important;
+            box-shadow: 0 6px 18px rgba(0,0,0,.08) !important;
             color: var(--text-main);
         }
-        #view-ai .chat-msg.bot .chat-bubble::before,
-        #view-ai .chat-msg.bot .chat-bubble::after { content: none !important; display: none !important; }
+        #view-ai .chat-msg .chat-bubble { border-radius: 16px; }
+        #view-ai .chat-msg .chat-bubble::before,
+        #view-ai .chat-msg .chat-bubble::after { content: none !important; display: none !important; }
         #view-ai .chat-msg.bot .chat-bubble time { align-self: flex-start; padding-top: 0; border: 0; }
         #view-ai .chat-copy { display: block; white-space: normal; line-height: 1.7; }
         #view-ai .chat-copy p { margin: 0 0 10px; }
