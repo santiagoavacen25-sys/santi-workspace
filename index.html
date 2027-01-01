@@ -2657,11 +2657,27 @@
             overflow: hidden;
             background: transparent;
         }
-        .ai-assistant-card:hover { transform: none; box-shadow: none; }
+        .ai-assistant-card,
+        .ai-assistant-card:hover,
+        .ai-assistant-card:focus,
+        .ai-assistant-card:focus-within {
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            filter: none;
+            opacity: 1;
+            transform: none;
+        }
+        .ai-assistant-card::before,
+        .ai-assistant-card::after,
+        .ai-chat-box::before,
+        .ai-chat-box::after { content: none; }
         .ai-chat-header {
             min-height: 60px;
             flex: 0 0 auto;
             padding: 8px 24px;
+            border: 0;
             background: transparent;
         }
         .ai-chat-intro {
@@ -2671,7 +2687,17 @@
             margin: auto auto 16px;
             padding: 16px 0 0;
         }
-        .ai-chat-box { max-height: none; }
+        .ai-chat-box,
+        .ai-chat-box:hover,
+        .ai-chat-box:focus,
+        .ai-chat-box:focus-within {
+            max-height: none;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            filter: none;
+            opacity: 1;
+        }
         .ai-assistant-card:not(:has(.chat-msg.user)) .ai-chat-box { display: none; }
         .ai-prompt-heading,
         .ai-prompts {
@@ -2685,12 +2711,28 @@
             background: color-mix(in srgb,var(--bg-dark) 84%,var(--primary) 4%);
             box-shadow: 0 8px 28px rgba(0,0,0,.12);
         }
-        .ai-composer .task-input { font-size: 16px; }
+        .ai-composer:focus-within {
+            border-color: color-mix(in srgb,var(--primary) 48%,var(--border));
+            box-shadow: 0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent),0 8px 28px rgba(0,0,0,.12);
+        }
+        .ai-composer .task-input,
+        .ai-composer .task-input:focus,
+        .ai-composer .task-input:focus-visible {
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            box-shadow: none;
+            font-size: 16px;
+        }
         .ai-assistant-card input,
         .ai-assistant-card textarea,
         .ai-assistant-card select { font-size: 16px !important; }
         .ai-disclaimer { margin: 7px auto auto; }
         html[data-mode="light"] .ai-composer { background: rgba(255,255,255,.94); }
+        html[data-mode="light"] .ai-composer .task-input,
+        html[data-mode="light"] .ai-composer .task-input:focus,
+        html[data-mode="light"] .ai-composer .task-input:focus-visible { background: transparent; }
 
         @media (max-width: 768px) {
             .app-container:has(#view-ai.active) > .main-wrapper {
@@ -2767,6 +2809,45 @@
         html[data-theme="pink"] .chat-msg.user .chat-bubble::before { background: #ec407a; }
         html[data-theme="pink"] .palette-choice.theme-pink .palette-choice-art {
             background: linear-gradient(120deg,#f8c8d8,#fff1f5 62%,#ec407a);
+        }
+        #view-ai .ai-assistant-card,
+        #view-ai .ai-assistant-card:hover,
+        #view-ai .ai-assistant-card:focus,
+        #view-ai .ai-assistant-card:focus-within {
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            filter: none;
+            opacity: 1;
+            transform: none;
+        }
+        #view-ai .ai-chat-header,
+        #view-ai .ai-chat-header:hover,
+        #view-ai .ai-chat-header:focus-within {
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+        #view-ai .ai-chat-box,
+        #view-ai .ai-chat-box:hover,
+        #view-ai .ai-chat-box:focus-within {
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            filter: none;
+            opacity: 1;
+        }
+        #view-ai .ai-composer .task-input,
+        #view-ai .ai-composer .task-input:focus,
+        #view-ai .ai-composer .task-input:focus-visible {
+            border: 0;
+            outline: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+        #view-ai .ai-composer:focus-within {
+            border-color: color-mix(in srgb,var(--primary) 48%,var(--border));
+            box-shadow: 0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent),0 8px 28px rgba(0,0,0,.12);
         }
     
     </style>
