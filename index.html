@@ -2849,6 +2849,39 @@
             border-color: color-mix(in srgb,var(--primary) 48%,var(--border));
             box-shadow: 0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent),0 8px 28px rgba(0,0,0,.12);
         }
+
+        /* Respuestas de IA sin burbuja coloreada, borde ni triángulo. */
+        #view-ai .chat-msg.bot .chat-bubble,
+        #view-ai .chat-msg.bot.ai-response .chat-bubble {
+            padding: 0;
+            border: 0 !important;
+            border-radius: 0;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: var(--text-main);
+        }
+        #view-ai .chat-msg.bot .chat-bubble::before,
+        #view-ai .chat-msg.bot .chat-bubble::after { content: none !important; display: none !important; }
+        #view-ai .chat-msg.bot .chat-bubble time { align-self: flex-start; padding-top: 0; border: 0; }
+        #view-ai .chat-copy { display: block; white-space: normal; line-height: 1.7; }
+        #view-ai .chat-copy p { margin: 0 0 10px; }
+        #view-ai .chat-copy p:last-child { margin-bottom: 0; }
+        #view-ai .chat-copy h1, #view-ai .chat-copy h2, #view-ai .chat-copy h3,
+        #view-ai .chat-copy h4, #view-ai .chat-copy h5, #view-ai .chat-copy h6 {
+            margin: 16px 0 8px;
+            color: var(--text-main);
+            font-size: 1.08em;
+            line-height: 1.35;
+        }
+        #view-ai .chat-copy h1:first-child, #view-ai .chat-copy h2:first-child,
+        #view-ai .chat-copy h3:first-child { margin-top: 0; }
+        #view-ai .chat-copy ul, #view-ai .chat-copy ol { margin: 7px 0 12px; padding-left: 23px; }
+        #view-ai .chat-copy li { margin: 4px 0; padding-left: 3px; }
+        #view-ai .chat-copy hr { margin: 14px 0; border: 0; border-top: 1px solid var(--border); }
+        #view-ai .chat-copy code { padding: 2px 5px; border-radius: 5px; background: color-mix(in srgb,var(--primary) 10%,var(--card-bg)); font: .92em ui-monospace,SFMono-Regular,Menlo,monospace; }
+        #view-ai .chat-copy pre { max-width: 100%; overflow-x: auto; margin: 10px 0; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: color-mix(in srgb,var(--card-bg) 72%,transparent); white-space: pre; }
+        #view-ai .chat-copy pre code { padding: 0; background: transparent; }
+        #view-ai .chat-copy a { color: var(--primary-light); text-decoration: underline; text-underline-offset: 2px; }
     
     </style>
 </head>
@@ -4452,6 +4485,151 @@
             }
         }
 
+        function renderAiMarkdown(container, markdown) {
+            const documentFragment = document.createDocumentFragment();
+            const lines = String(markdown).replace(/\r\n?/g, '\n').split('\n');
+            let index = 0;
+
+            const appendInline = (parent, source, depth = 0) => {
+                const appendPlainText = value => parent.appendChild(document.createTextNode(value.replace(/\\(?:times|cdot|div|pm|neq|leq|geq|approx|pi|infty)\b/g, command => ({
+                    '\\times': '×', '\\cdot': '·', '\\div': '÷', '\\pm': '±',
+                    '\\neq': '≠', '\\leq': '≤', '\\geq': '≥', '\\approx': '≈',
+                    '\\pi': 'π', '\\infty': '∞'
+                })[command] || command)));
+                if (depth > 5) {
+                    appendPlainText(source);
+                    return;
+                }
+                const tokens = /(\$\$?[^$\n]+?\$\$?|\\\([^\n]*?\\\)|\*\*[^*]+?\*\*|__[^_]+?__|`[^`]+`|\*[^*\n]+?\*|_[^_\n]+?_|\[[^\]]+\]\((?:https?:\/\/|mailto:)[^\s)]+\))/g;
+                let lastIndex = 0;
+                let match;
+                while ((match = tokens.exec(source))) {
+                    appendPlainText(source.slice(lastIndex, match.index));
+                    const token = match[0];
+                    let element;
+                    if (token.startsWith('**') || token.startsWith('__')) {
+                        element = document.createElement('strong');
+                        appendInline(element, token.slice(2, -2), depth + 1);
+                    } else if (token.startsWith('*') || token.startsWith('_')) {
+                        element = document.createElement('em');
+                        appendInline(element, token.slice(1, -1), depth + 1);
+                    } else if (token.startsWith('`')) {
+                        element = document.createElement('code');
+                        element.textContent = token.slice(1, -1);
+                    } else if (token.startsWith('[')) {
+                        const link = token.match(/^\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)$/);
+                        if (link) {
+                            element = document.createElement('a');
+                            element.href = link[2];
+                            element.rel = 'noopener noreferrer';
+                            element.target = '_blank';
+                            element.textContent = link[1];
+                        }
+                    } else {
+                        element = document.createElement('span');
+                        const formula = token.startsWith('\\(')
+                            ? token.slice(2, -2)
+                            : token.replace(/^\$\$?/, '').replace(/\$\$?$/, '');
+                        element.className = 'ai-inline-math';
+                        element.textContent = formatAiMath(formula);
+                    }
+                    parent.appendChild(element || document.createTextNode(token));
+                    lastIndex = tokens.lastIndex;
+                }
+                appendPlainText(source.slice(lastIndex));
+            };
+
+            const appendParagraph = paragraphLines => {
+                if (!paragraphLines.length) return;
+                const paragraph = document.createElement('p');
+                paragraphLines.forEach((line, lineIndex) => {
+                    if (lineIndex) paragraph.appendChild(document.createElement('br'));
+                    appendInline(paragraph, line);
+                });
+                documentFragment.appendChild(paragraph);
+                paragraphLines.length = 0;
+            };
+
+            const isUnorderedItem = line => /^\s*[-*+]\s+/.test(line);
+            const isOrderedItem = line => /^\s*\d+[.)]\s+/.test(line);
+            const isRule = line => /^\s*(?:-{3,}|_{3,}|\*(?:\s*\*){2,})\s*$/.test(line);
+            const paragraphLines = [];
+
+            while (index < lines.length) {
+                const line = lines[index];
+                if (!line.trim()) {
+                    appendParagraph(paragraphLines);
+                    index++;
+                    continue;
+                }
+                const fence = line.match(/^\s*```([\w-]*)\s*$/);
+                if (fence) {
+                    appendParagraph(paragraphLines);
+                    const codeLines = [];
+                    index++;
+                    while (index < lines.length && !/^\s*```\s*$/.test(lines[index])) codeLines.push(lines[index++]);
+                    if (index < lines.length) index++;
+                    const pre = document.createElement('pre');
+                    const code = document.createElement('code');
+                    if (fence[1]) code.className = `language-${fence[1]}`;
+                    code.textContent = codeLines.join('\n');
+                    pre.appendChild(code);
+                    documentFragment.appendChild(pre);
+                    continue;
+                }
+                const heading = line.match(/^\s*(#{1,6})\s+(.+?)\s*#*\s*$/);
+                if (heading) {
+                    appendParagraph(paragraphLines);
+                    const element = document.createElement(`h${heading[1].length}`);
+                    appendInline(element, heading[2]);
+                    documentFragment.appendChild(element);
+                    index++;
+                    continue;
+                }
+                if (isRule(line)) {
+                    appendParagraph(paragraphLines);
+                    documentFragment.appendChild(document.createElement('hr'));
+                    index++;
+                    continue;
+                }
+                if (isUnorderedItem(line) || isOrderedItem(line)) {
+                    appendParagraph(paragraphLines);
+                    const ordered = isOrderedItem(line);
+                    const list = document.createElement(ordered ? 'ol' : 'ul');
+                    while (index < lines.length && (ordered ? isOrderedItem(lines[index]) : isUnorderedItem(lines[index]))) {
+                        const itemText = lines[index++].replace(ordered ? /^\s*\d+[.)]\s+/ : /^\s*[-*+]\s+/, '');
+                        const item = document.createElement('li');
+                        appendInline(item, itemText);
+                        list.appendChild(item);
+                    }
+                    documentFragment.appendChild(list);
+                    continue;
+                }
+                paragraphLines.push(line);
+                index++;
+            }
+            appendParagraph(paragraphLines);
+            container.replaceChildren(documentFragment);
+        }
+
+        function formatAiMath(formula) {
+            let formatted = formula.trim()
+                .replace(/\\(?:left|right)\b/g, '')
+                .replace(/\\(?:times|cdot|div|pm|neq|leq|geq|approx|pi|infty)\b/g, command => ({
+                    '\\times': '×', '\\cdot': '·', '\\div': '÷', '\\pm': '±',
+                    '\\neq': '≠', '\\leq': '≤', '\\geq': '≥', '\\approx': '≈',
+                    '\\pi': 'π', '\\infty': '∞'
+                })[command] || command)
+                .replace(/\\sqrt\s*\{([^{}]+)\}/g, '√($1)')
+                .replace(/\\sqrt\s*([a-zA-Z0-9]+)/g, '√$1');
+            for (let pass = 0; pass < 4; pass++) {
+                const simplified = formatted.replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '$1⁄$2');
+                if (simplified === formatted) break;
+                formatted = simplified;
+            }
+            return formatted.replace(/\\(?:text|mathrm|mathbf)\s*\{([^{}]*)\}/g, '$1').replace(/[{}]/g, '');
+        }
+
         function appendChatMsg(text, sender) {
             const box = document.getElementById('aiChatBox');
             const div = document.createElement('div');
@@ -4481,7 +4659,7 @@
             const copy = messageElement.querySelector('.chat-copy');
             const chatBox = document.getElementById('aiChatBox');
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || text.length < 80) {
-                copy.textContent = text;
+                renderAiMarkdown(copy, text);
                 chatBox.scrollTop = chatBox.scrollHeight;
                 return Promise.resolve();
             }
@@ -4498,7 +4676,7 @@
                     if (finished) return;
                     finished = true;
                     window.clearTimeout(fallbackTimer);
-                    copy.textContent = text;
+                    renderAiMarkdown(copy, text);
                     messageElement.removeAttribute('aria-busy');
                     chatBox.scrollTop = chatBox.scrollHeight;
                     resolve();

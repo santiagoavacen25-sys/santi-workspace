@@ -150,7 +150,7 @@ async function handleChat(request, env, origin) {
             },
             body: JSON.stringify({
                 systemInstruction: {
-                    parts: [{ text: 'Eres un asistente útil para estudiar y organizarse. Responde siempre en español, con claridad y de forma concisa, adaptándote a la pregunta del usuario.' }]
+                    parts: [{ text: 'Eres un asistente útil para estudiar y organizarse. Responde siempre en español, con claridad y de forma concisa, adaptándote a la pregunta del usuario. Usa Markdown sencillo cuando ayude a organizar la respuesta: encabezados breves, listas y negritas. Para operaciones básicas escribe símbolos legibles como ×, ÷ y · en lugar de comandos LaTeX; no encierres matemáticas simples entre signos $. Reserva LaTeX para fórmulas complejas y mantén las respuestas fáciles de leer.' }]
                 },
                 contents,
                 generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
